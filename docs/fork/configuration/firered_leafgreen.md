@@ -4,7 +4,9 @@ Both Kanto versions use the fork's Nuzlite, Nuzlocke, and Custom modes. The
 feature menu appears before the controls/Oak introduction. Start a new game;
 the expanded save format is incompatible with retail and older fork saves.
 
-## Regional progression
+## Current progression
+
+See [planned balance](../balance.md) for future targets.
 
 Catch and faint rules activate when Oak gives the Pokédex. Opening battles
 remain protected. Kanto caps follow these milestones; starter-dependent rival
@@ -35,8 +37,7 @@ caught species, so cross-generation Pokémon count toward the National Dex gate.
 
 ## Randomizers and rewards
 
-Kanto and Sevii use the same biome pools, generation limit, typing rules, and
-save-stable assignments as Emerald. Their map-specific ranges appear in the
+Kanto and Sevii encounters use save-stable assignments with generation and type filters. Their map-specific ranges appear in the
 [generated reference](../reference/biome_encounter_assignments.csv). Water and
 fishing ranges are wider to support distinct species at Generation 3.
 
@@ -70,12 +71,10 @@ and evolution stones plus the Linking Cord.
 - Field moves require the HM and the appropriate Kanto badge. Rock Smash
   requires its HM without a badge. Flash and Fly appear in non-Egg party menus
   without teaching the move.
-- Saffron's Fighting Dojo supplies the regional evolution location used by the
-  Trick House in Emerald.
+- Saffron's Fighting Dojo supplies the regional evolution location.
 
 Wild held items, Day Care services, Vs. Seeker rematches, Trainer Tower access,
 and the applicable renewable money sources are disabled under the shared
 [player rules](../gameplay/player_rules.md). Safari catches, expanded Bag
 capacity, EV/faint rules, Mega Evolution, and TM consumption use those same
-rules. Hoenn-only activities remain regional; this does not add Hoenn locations
-to Kanto.
+rules.

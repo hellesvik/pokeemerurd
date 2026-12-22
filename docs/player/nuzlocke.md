@@ -2,7 +2,7 @@
 
 ## When the rules begin
 
-Catch and faint rules begin when Birch gives the Pokédex.
+Catch and faint rules begin when Oak gives the Pokédex.
 The opening rival fight and the first wild Pokémon therefore cannot cause an
 immediate Nuzlite/Nuzlocke wipe.
 
@@ -31,17 +31,5 @@ events; their treatment is described in the [randomizer guide](./randomizers.md)
 ## Level caps
 
 The cap follows the first uncleared story milestone, not simply the next gym.
-After Roxanne, the next rival milestone raises the cap to **16**. Experience
-is blocked at the active cap, but Pokémon are not reduced in level.
-
-The complete cap explanation is in [Level Limits](../fork/gameplay/level_limits.md).
-
-## Practical advice
-
-- Plan for doubles against Wattson, Tate & Liza, and other marked doubles
-  battles.
-- Check held items before every boss: several teams use Choice items, Orb
-  items, setup items, and Mega Stones.
-- Keep answers for weather, status, hazards, priority, and anti-setup moves.
-- Do not assume a boss's ability is species-legal; custom trainer abilities
-  are intentional in this fork.
+After Brock, the current cap rises to 21 for Misty. Experience stops at the cap.
+Check [current level limits](../fork/gameplay/level_limits.md) before leveling a replacement.

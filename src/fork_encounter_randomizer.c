@@ -2,6 +2,7 @@
 #include "event_data.h"
 #include "fork_encounter_randomizer.h"
 #include "fork_run.h"
+#include "fork_randomizer_catalog.h"
 #include "pokemon.h"
 #include "random.h"
 #include "constants/event_objects.h"
@@ -23,6 +24,8 @@ enum ForkEncounterBiome
     FORK_BIOME_OCEAN,
     FORK_BIOME_BEACH__COAST,
     FORK_BIOME_UNDERWATER,
+    FORK_BIOME_EARLY_LAND,
+    FORK_BIOME_EARLY_WATER,
 };
 
 struct ForkEncounterAssignment
@@ -59,6 +62,15 @@ static u16 GetSpeciesBst(enum Species species)
          + gSpeciesInfo[species].baseSpDefense;
 }
 
+static u16 GetBiomeBst(enum Species species)
+{
+    // Schooling changes Wishiwashi's strength in battle. Round the midpoint up.
+    if (species == SPECIES_WISHIWASHI_SOLO || species == SPECIES_WISHIWASHI_SCHOOL)
+        return (GetSpeciesBst(SPECIES_WISHIWASHI_SOLO) + GetSpeciesBst(SPECIES_WISHIWASHI_SCHOOL) + 1) / 2;
+
+    return GetSpeciesBst(species);
+}
+
 static const struct ForkEncounterAssignment *FindAssignment(u8 mapGroup, u8 mapNum, enum WildPokemonArea area)
 {
     u32 i;
@@ -87,6 +99,8 @@ static const enum Species *GetBiomePool(u8 biome, u16 *count)
     case FORK_BIOME_FRESHWATER: *count = ARRAY_COUNT(sForkBiomePool_FRESHWATER); return sForkBiomePool_FRESHWATER;
     case FORK_BIOME_OCEAN: *count = ARRAY_COUNT(sForkBiomePool_OCEAN); return sForkBiomePool_OCEAN;
     case FORK_BIOME_UNDERWATER: *count = ARRAY_COUNT(sForkBiomePool_UNDERWATER); return sForkBiomePool_UNDERWATER;
+    case FORK_BIOME_EARLY_LAND: *count = ARRAY_COUNT(sForkBiomePool_EARLY_LAND); return sForkBiomePool_EARLY_LAND;
+    case FORK_BIOME_EARLY_WATER: *count = ARRAY_COUNT(sForkBiomePool_EARLY_WATER); return sForkBiomePool_EARLY_WATER;
     default: *count = ARRAY_COUNT(sForkBiomePool_BEACH__COAST); return sForkBiomePool_BEACH__COAST;
     }
 }
@@ -95,6 +109,11 @@ static bool8 IsMethodCompatible(enum Species species, enum WildPokemonArea area,
 {
     enum Type type1 = gSpeciesInfo[species].types[0];
     enum Type type2 = gSpeciesInfo[species].types[1];
+    // The curated pool includes aquatic non-Water types. Azurill supplies
+    // the sixth distinct fishing species at 250 BST through Generation 3.
+    if (biome == FORK_BIOME_EARLY_WATER
+     && (area == WILD_AREA_WATER || (area == WILD_AREA_FISHING && species == SPECIES_AZURILL)))
+        return TRUE;
     if (area == WILD_AREA_WATER && biome == FORK_BIOME_UNDERWATER)
         return TRUE;
     if (area == WILD_AREA_WATER)
@@ -145,7 +164,7 @@ static bool8 IsWithinForkMaxGeneration(enum Species species)
     u8 maxGen = ForkGetRandomizerMaxGen();
     if (maxGen > FORK_MAX_GEN_MONS)
         maxGen = FORK_MAX_GEN_MONS;
-    return gSpeciesInfo[species].natDexNum <= GetForkMaxNationalDexForGen(maxGen);
+    return ForkRandomizerCatalog_IsWithinGeneration(species, maxGen, GetForkMaxNationalDexForGen(maxGen));
 }
 
 static bool8 IsRegularEncounterSpecies(enum Species species)
@@ -179,9 +198,10 @@ static enum Species SelectEncounterSpecies(const struct ForkEncounterAssignment 
     for (i = 0; i < count; i++)
     {
         enum Species species = pool[(start + i) % count];
+        u16 bst = GetBiomeBst(species);
         if (IsRegularEncounterSpecies(species)
-         && GetSpeciesBst(species) >= assignment->minBst
-         && GetSpeciesBst(species) <= assignment->maxBst
+         && bst >= assignment->minBst
+         && bst <= assignment->maxBst
          && IsMethodCompatible(species, area, assignment->biome)
          && !IsAlreadySelected(species, selected, selectedCount))
             return species;

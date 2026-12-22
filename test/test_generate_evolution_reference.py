@@ -45,7 +45,7 @@ class EvolutionReferenceGeneratorTests(unittest.TestCase):
         self.assertIn("Chipped Pot as Antique Form → Polteageist (Antique Form)", self.by_name["Sinistea"].evolutions)
         self.assertEqual(self.by_name["Milcery"].evolutions, ("Level 30 → a random Alcremie form",))
         self.assertIn("Level 34 → Runerigus", self.by_name["Galarian Yamask"].evolutions)
-        self.assertIn("Trade for Shelmet → Escavalier", self.by_name["Karrablast"].evolutions)
+        self.assertIn("Linking Cord → Escavalier", self.by_name["Karrablast"].evolutions)
         self.assertIn("Level 20 with an empty party slot and at least 1 Poké Ball → Shedinja", self.by_name["Nincada"].evolutions)
         self.assertIn("Level up after defeating 3 Bisharp holding Leader's Crests → Kingambit", self.by_name["Bisharp"].evolutions)
         self.assertIn("Level 20 if male → Mothim", self.by_name["Burmy"].evolutions)
@@ -55,6 +55,10 @@ class EvolutionReferenceGeneratorTests(unittest.TestCase):
         self.assertIn("Level 25 as Own Tempo form, at evening → Lycanroc (Dusk Form)", self.by_name["Rockruff"].evolutions)
         self.assertIn("Dark Scroll trigger → Urshifu (Single Strike Style)", self.by_name["Kubfu"].evolutions)
         self.assertIn("Water Scroll trigger → Urshifu (Rapid Strike Style)", self.by_name["Kubfu"].evolutions)
+
+    def test_kanto_evolution_locations(self):
+        self.assertEqual(self.by_name["Magneton"].evolutions, ("Thunder Stone → Magnezone",))
+        self.assertIn("Thunder Stone in the Fighting Dojo in Saffron City → Alolan Raichu", self.by_name["Pikachu"].evolutions)
 
     def test_explains_form_dependent_evolutions(self):
         self.assertIn("Level 20 as Plant Cloak, if female → Wormadam (Plant Cloak)", self.by_name["Burmy"].evolutions)

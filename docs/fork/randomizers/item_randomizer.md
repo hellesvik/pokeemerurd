@@ -35,28 +35,8 @@ given, so the explanation names the item the player actually received.
 
 ## Protected rewards
 
-The following are never randomized:
-
-- `ITEM_NONE`.
-- All HMs (`ITEM_HM01` through `ITEM_HM08`).
-- Any item in the Key Items pocket.
-- `ITEM_LETTER`, `ITEM_DEVON_GOODS`, `ITEM_METEORITE`, `ITEM_GO_GOGGLES`,
-  `ITEM_DEVON_SCOPE`, `ITEM_BASEMENT_KEY`, `ITEM_MAGMA_EMBLEM`, and
-  `ITEM_STORAGE_KEY`.
-
-Other direct scripted rewards remain vanilla, including progression rewards.
-The Gym Leader gifts included in the randomizer are Rock Tomb, Bulk Up, Shock
-Wave, Overheat, Facade, Aerial Ace, Calm Mind, and Water Pulse.
-
-Shops and berry-tree yields are not routed through the item-randomizer code.
-Mauville Game Corner always offers the ten evolution stones and Linking Cord
-for 4,000 coins each, regardless of randomizer settings.
-
-## Mauville Game Corner stock
-
-The Mauville Game Corner sells Fire, Water, Thunder, Leaf, Ice, Sun, Moon,
-Shiny, Dusk, and Dawn Stones, plus Linking Cord. Each costs 4,000 coins, and
-the scrollable menu allows all eleven prizes to be selected.
+Progression items and HMs keep their original functions and locations.
+Celadon Department Store 2F sells evolution stones and the Linking Cord.
 
 ## Replacement pool
 
@@ -113,17 +93,3 @@ The saved state has a randomizer version. When this version changes, the game
 clears saved source assignments and pool claims while retaining the save's
 seed. This safely regenerates the layout when the pool or assignment algorithm
 changes. The current implementation version is 12.
-
-## Implementation and tests
-
-- `src/item_ball.c` resolves item-ball, hidden-item, and scripted rewards.
-- `data/maps/MauvilleCity_GameCorner/scripts.inc` displays and sells the fixed
-  evolution-stone and Linking Cord stock.
-- `src/scrcmd.c` consumes item-ball and hidden-item one-use guards before
-  ordinary scripted item randomization.
-- `data/scripts/obtain_item.inc` clears that guard at the end of an item-ball
-  pickup flow.
-- `test/fork_item_randomizer.c` verifies stability, protections, uniqueness
-  before overflow, valid TMs, item-ball message/bag agreement, fixed Game
-  Corner stock, conditional evolution/form items and Mega Stones, and the
-  absence of Plates and Incenses.

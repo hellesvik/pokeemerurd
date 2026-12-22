@@ -10,7 +10,7 @@ not depend on the randomizer seed or enabled species generations.
 Reference: [Scarlet/Violet TM list](https://www.serebii.net/scarletviolet/tm.shtml).
 The canonical numbered table is in `include/constants/tms_hms.h`.
 
-The eight Emerald HMs remain separate items with their normal field behavior.
+The HMs remain separate items with their normal field behavior.
 Moves such as Surf, Fly, and Waterfall can be taught by either their TM or HM.
 Pokémon retain this project's existing teachable learnsets. The catalog change
 does not add TM crafting or change which Pokémon can learn a move.
@@ -20,13 +20,8 @@ teaching; ON keeps the TM. HMs remain reusable.
 
 ## Department Store TM shops
 
-The two TM clerks on Lilycove Department Store 4F sell eight distinct TMs
-selected from TM001–TM229 by the save's seed. The shop displays and awards the
-resolved TM rather than the internal TM51–TM58 stock-slot placeholders.
-Each listing sells exactly one copy per save, then shows **SOLD OUT**.
-
-Celadon Department Store 2F provides the same eight seeded, single-copy TM
-listings in FireRed and LeafGreen.
+Celadon Department Store 2F sells eight distinct TMs selected by the save seed.
+Each listing sells one copy per save.
 
 ## Item randomizer and inventory
 

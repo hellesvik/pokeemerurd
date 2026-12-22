@@ -4,7 +4,7 @@ This page is generated from the game's species data. It lists every National Dex
 
 Regional forms are listed under the generation in which that form debuted. When an evolution only works for a particular non-regional form, the required form is stated in the method. The evolution method column is empty when that Pokémon cannot evolve; multiple methods are shown on separate lines.
 
-For regional branch evolutions that normally require being in Alola, Galar, or Hisui, this game uses the Trick House as the regional location. All other listed requirements—such as level, evolution item, time of day, known move, or weather—still apply.
+For regional branch evolutions that normally require being in Alola, Galar, or Hisui, this game uses the Fighting Dojo in Saffron City as the regional location. All other listed requirements—such as level, evolution item, time of day, known move, or weather—still apply.
 
 <div class="table-scroll">
 <table>
@@ -35,7 +35,7 @@ For regional branch evolutions that normally require being in Alola, Galar, or H
 <tr><td>Fearow</td><td></td></tr>
 <tr><td>Ekans</td><td>Level 22 → Arbok</td></tr>
 <tr><td>Arbok</td><td></td></tr>
-<tr><td>Pikachu</td><td>Thunder Stone outside the Trick House → Raichu<br>Thunder Stone in the Trick House → Alolan Raichu</td></tr>
+<tr><td>Pikachu</td><td>Thunder Stone outside the Fighting Dojo in Saffron City → Raichu<br>Thunder Stone in the Fighting Dojo in Saffron City → Alolan Raichu</td></tr>
 <tr><td>Raichu</td><td></td></tr>
 <tr><td>Sandshrew</td><td>Level 22 → Sandslash</td></tr>
 <tr><td>Sandslash</td><td></td></tr>
@@ -92,7 +92,7 @@ For regional branch evolutions that normally require being in Alola, Galar, or H
 <tr><td>Slowpoke</td><td>Level 37 → Slowbro<br>Trade while holding King's Rock → Slowking<br>King's Rock → Slowking</td></tr>
 <tr><td>Slowbro</td><td></td></tr>
 <tr><td>Magnemite</td><td>Level 30 → Magneton</td></tr>
-<tr><td>Magneton</td><td>Level up in New Mauville → Magnezone<br>Thunder Stone → Magnezone</td></tr>
+<tr><td>Magneton</td><td>Thunder Stone → Magnezone</td></tr>
 <tr><td>Farfetch'd</td><td></td></tr>
 <tr><td>Doduo</td><td>Level 31 → Dodrio</td></tr>
 <tr><td>Dodrio</td><td></td></tr>
@@ -112,14 +112,14 @@ For regional branch evolutions that normally require being in Alola, Galar, or H
 <tr><td>Kingler</td><td></td></tr>
 <tr><td>Voltorb</td><td>Level 30 → Electrode</td></tr>
 <tr><td>Electrode</td><td></td></tr>
-<tr><td>Exeggcute</td><td>Leaf Stone outside the Trick House → Exeggutor<br>Leaf Stone in the Trick House → Alolan Exeggutor</td></tr>
+<tr><td>Exeggcute</td><td>Leaf Stone outside the Fighting Dojo in Saffron City → Exeggutor<br>Leaf Stone in the Fighting Dojo in Saffron City → Alolan Exeggutor</td></tr>
 <tr><td>Exeggutor</td><td></td></tr>
-<tr><td>Cubone</td><td>Level 28 outside the Trick House → Marowak<br>Level 28 in the Trick House, at night → Alolan Marowak</td></tr>
+<tr><td>Cubone</td><td>Level 28 outside the Fighting Dojo in Saffron City → Marowak<br>Level 28 in the Fighting Dojo in Saffron City, at night → Alolan Marowak</td></tr>
 <tr><td>Marowak</td><td></td></tr>
 <tr><td>Hitmonlee</td><td></td></tr>
 <tr><td>Hitmonchan</td><td></td></tr>
 <tr><td>Lickitung</td><td>Level up while knowing Rollout → Lickilicky</td></tr>
-<tr><td>Koffing</td><td>Level 35 outside the Trick House → Weezing<br>Level 35 in the Trick House → Galarian Weezing</td></tr>
+<tr><td>Koffing</td><td>Level 35 outside the Fighting Dojo in Saffron City → Weezing<br>Level 35 in the Fighting Dojo in Saffron City → Galarian Weezing</td></tr>
 <tr><td>Weezing</td><td></td></tr>
 <tr><td>Rhyhorn</td><td>Level 42 → Rhydon</td></tr>
 <tr><td>Rhydon</td><td>Trade while holding Protector → Rhyperior<br>Protector → Rhyperior</td></tr>
@@ -143,7 +143,7 @@ For regional branch evolutions that normally require being in Alola, Galar, or H
 <tr><td>Gyarados</td><td></td></tr>
 <tr><td>Lapras</td><td></td></tr>
 <tr><td>Ditto</td><td></td></tr>
-<tr><td>Eevee</td><td>Thunder Stone → Jolteon<br>Water Stone → Vaporeon<br>Fire Stone → Flareon<br>Level up with high friendship, while knowing a Fairy-type move → Sylveon<br>Level up with high friendship, during the day → Espeon<br>Level up with high friendship, at night → Umbreon<br>Level up in Petalburg Woods → Leafeon<br>Leaf Stone → Leafeon<br>Level up in Shoal Cave Low Tide Ice Room → Glaceon<br>Ice Stone → Glaceon</td></tr>
+<tr><td>Eevee</td><td>Thunder Stone → Jolteon<br>Water Stone → Vaporeon<br>Fire Stone → Flareon<br>Level up with high friendship, while knowing a Fairy-type move → Sylveon<br>Level up with high friendship, during the day → Espeon<br>Level up with high friendship, at night → Umbreon<br>Leaf Stone → Leafeon<br>Ice Stone → Glaceon</td></tr>
 <tr><td>Vaporeon</td><td></td></tr>
 <tr><td>Jolteon</td><td></td></tr>
 <tr><td>Flareon</td><td></td></tr>
@@ -167,7 +167,7 @@ For regional branch evolutions that normally require being in Alola, Galar, or H
 <tr><td>Bayleef</td><td>Level 32 → Meganium</td></tr>
 <tr><td>Meganium</td><td></td></tr>
 <tr><td>Cyndaquil</td><td>Level 14 → Quilava</td></tr>
-<tr><td>Quilava</td><td>Level 36 outside the Trick House → Typhlosion<br>Level 36 in the Trick House → Hisuian Typhlosion</td></tr>
+<tr><td>Quilava</td><td>Level 36 outside the Fighting Dojo in Saffron City → Typhlosion<br>Level 36 in the Fighting Dojo in Saffron City → Hisuian Typhlosion</td></tr>
 <tr><td>Typhlosion</td><td></td></tr>
 <tr><td>Totodile</td><td>Level 18 → Croconaw</td></tr>
 <tr><td>Croconaw</td><td>Level 30 → Feraligatr</td></tr>
@@ -228,7 +228,7 @@ For regional branch evolutions that normally require being in Alola, Galar, or H
 <tr><td>Heracross</td><td></td></tr>
 <tr><td>Sneasel</td><td>Level up at night, while holding Razor Claw → Weavile<br>Razor Claw at night → Weavile</td></tr>
 <tr><td>Teddiursa</td><td>Level 30 → Ursaring</td></tr>
-<tr><td>Ursaring</td><td>Peat Block in the Trick House, at night → Ursaluna</td></tr>
+<tr><td>Ursaring</td><td>Peat Block in the Fighting Dojo in Saffron City, at night → Ursaluna</td></tr>
 <tr><td>Slugma</td><td>Level 38 → Magcargo</td></tr>
 <tr><td>Magcargo</td><td></td></tr>
 <tr><td>Swinub</td><td>Level 33 → Piloswine</td></tr>
@@ -311,7 +311,7 @@ For regional branch evolutions that normally require being in Alola, Galar, or H
 <tr><td>Makuhita</td><td>Level 24 → Hariyama</td></tr>
 <tr><td>Hariyama</td><td></td></tr>
 <tr><td>Azurill</td><td>Level up with high friendship → Marill</td></tr>
-<tr><td>Nosepass</td><td>Level up in New Mauville → Probopass<br>Thunder Stone → Probopass</td></tr>
+<tr><td>Nosepass</td><td>Thunder Stone → Probopass</td></tr>
 <tr><td>Skitty</td><td>Moon Stone → Delcatty</td></tr>
 <tr><td>Delcatty</td><td></td></tr>
 <tr><td>Sableye</td><td></td></tr>
@@ -452,7 +452,7 @@ For regional branch evolutions that normally require being in Alola, Galar, or H
 <tr><td>Bronzor</td><td>Level 33 → Bronzong</td></tr>
 <tr><td>Bronzong</td><td></td></tr>
 <tr><td>Bonsly</td><td>Level up while knowing Mimic → Sudowoodo</td></tr>
-<tr><td>Mime Jr.</td><td>Level up while knowing Mimic, outside the Trick House → Mr. Mime<br>Level up while knowing Mimic, in the Trick House → Galarian Mr. Mime</td></tr>
+<tr><td>Mime Jr.</td><td>Level up while knowing Mimic, outside the Fighting Dojo in Saffron City → Mr. Mime<br>Level up while knowing Mimic, in the Fighting Dojo in Saffron City → Galarian Mr. Mime</td></tr>
 <tr><td>Happiny</td><td>Level up during the day, while holding Oval Stone → Chansey<br>Oval Stone during the day → Chansey</td></tr>
 <tr><td>Chatot</td><td></td></tr>
 <tr><td>Spiritomb</td><td></td></tr>
@@ -516,7 +516,7 @@ For regional branch evolutions that normally require being in Alola, Galar, or H
 <tr><td>Pignite</td><td>Level 36 → Emboar</td></tr>
 <tr><td>Emboar</td><td></td></tr>
 <tr><td>Oshawott</td><td>Level 17 → Dewott</td></tr>
-<tr><td>Dewott</td><td>Level 36 outside the Trick House → Samurott<br>Level 36 in the Trick House → Hisuian Samurott</td></tr>
+<tr><td>Dewott</td><td>Level 36 outside the Fighting Dojo in Saffron City → Samurott<br>Level 36 in the Fighting Dojo in Saffron City → Hisuian Samurott</td></tr>
 <tr><td>Samurott</td><td></td></tr>
 <tr><td>Patrat</td><td>Level 20 → Watchog</td></tr>
 <tr><td>Watchog</td><td></td></tr>
@@ -562,7 +562,7 @@ For regional branch evolutions that normally require being in Alola, Galar, or H
 <tr><td>Scolipede</td><td></td></tr>
 <tr><td>Cottonee</td><td>Sun Stone → Whimsicott</td></tr>
 <tr><td>Whimsicott</td><td></td></tr>
-<tr><td>Petilil</td><td>Sun Stone outside the Trick House → Lilligant<br>Sun Stone in the Trick House → Hisuian Lilligant</td></tr>
+<tr><td>Petilil</td><td>Sun Stone outside the Fighting Dojo in Saffron City → Lilligant<br>Sun Stone in the Fighting Dojo in Saffron City → Hisuian Lilligant</td></tr>
 <tr><td>Lilligant</td><td></td></tr>
 <tr><td>Basculin</td><td>Level 40 if male → Basculegion (Male)<br>Level 40 if female → Basculegion (Female)</td></tr>
 <tr><td>Sandile</td><td>Level 29 → Krokorok</td></tr>
@@ -641,7 +641,7 @@ For regional branch evolutions that normally require being in Alola, Galar, or H
 <tr><td>Pawniard</td><td>Level 52 → Bisharp</td></tr>
 <tr><td>Bisharp</td><td>Level up after defeating 3 Bisharp holding Leader's Crests → Kingambit</td></tr>
 <tr><td>Bouffalant</td><td></td></tr>
-<tr><td>Rufflet</td><td>Level 54 outside the Trick House → Braviary<br>Level 54 in the Trick House → Hisuian Braviary</td></tr>
+<tr><td>Rufflet</td><td>Level 54 outside the Fighting Dojo in Saffron City → Braviary<br>Level 54 in the Fighting Dojo in Saffron City → Hisuian Braviary</td></tr>
 <tr><td>Braviary</td><td></td></tr>
 <tr><td>Vullaby</td><td>Level 54 → Mandibuzz</td></tr>
 <tr><td>Mandibuzz</td><td></td></tr>
@@ -719,7 +719,7 @@ For regional branch evolutions that normally require being in Alola, Galar, or H
 <tr><td>Hawlucha</td><td></td></tr>
 <tr><td>Dedenne</td><td></td></tr>
 <tr><td>Carbink</td><td></td></tr>
-<tr><td>Goomy</td><td>Level 40 outside the Trick House → Sliggoo<br>Level 40 in the Trick House → Hisuian Sliggoo</td></tr>
+<tr><td>Goomy</td><td>Level 40 outside the Fighting Dojo in Saffron City → Sliggoo<br>Level 40 in the Fighting Dojo in Saffron City → Hisuian Sliggoo</td></tr>
 <tr><td>Sliggoo</td><td>Level 50 during rain → Goodra<br>Level 50 during fog → Goodra</td></tr>
 <tr><td>Goodra</td><td></td></tr>
 <tr><td>Klefki</td><td></td></tr>
@@ -727,7 +727,7 @@ For regional branch evolutions that normally require being in Alola, Galar, or H
 <tr><td>Trevenant</td><td></td></tr>
 <tr><td>Pumpkaboo</td><td>Trade as Average Size → Gourgeist (Average)<br>Linking Cord as Average Size → Gourgeist (Average)<br>Trade as Small Size → Gourgeist (Small)<br>Linking Cord as Small Size → Gourgeist (Small)<br>Trade as Large Size → Gourgeist (Large)<br>Linking Cord as Large Size → Gourgeist (Large)<br>Trade as Super Size → Gourgeist (Super Size)<br>Linking Cord as Super Size → Gourgeist (Super Size)</td></tr>
 <tr><td>Gourgeist</td><td></td></tr>
-<tr><td>Bergmite</td><td>Level 37 outside the Trick House → Avalugg<br>Level 37 in the Trick House → Hisuian Avalugg</td></tr>
+<tr><td>Bergmite</td><td>Level 37 outside the Fighting Dojo in Saffron City → Avalugg<br>Level 37 in the Fighting Dojo in Saffron City → Hisuian Avalugg</td></tr>
 <tr><td>Avalugg</td><td></td></tr>
 <tr><td>Noibat</td><td>Level 48 → Noivern</td></tr>
 <tr><td>Noivern</td><td></td></tr>
@@ -757,7 +757,7 @@ For regional branch evolutions that normally require being in Alola, Galar, or H
 <tr><td>Alolan Exeggutor</td><td></td></tr>
 <tr><td>Alolan Marowak</td><td></td></tr>
 <tr><td>Rowlet</td><td>Level 17 → Dartrix</td></tr>
-<tr><td>Dartrix</td><td>Level 34 outside the Trick House → Decidueye<br>Level 36 in the Trick House → Hisuian Decidueye</td></tr>
+<tr><td>Dartrix</td><td>Level 34 outside the Fighting Dojo in Saffron City → Decidueye<br>Level 36 in the Fighting Dojo in Saffron City → Hisuian Decidueye</td></tr>
 <tr><td>Decidueye</td><td></td></tr>
 <tr><td>Litten</td><td>Level 17 → Torracat</td></tr>
 <tr><td>Torracat</td><td>Level 34 → Incineroar</td></tr>
@@ -771,9 +771,9 @@ For regional branch evolutions that normally require being in Alola, Galar, or H
 <tr><td>Yungoos</td><td>Level 20 during the day → Gumshoos</td></tr>
 <tr><td>Gumshoos</td><td></td></tr>
 <tr><td>Grubbin</td><td>Level 20 → Charjabug</td></tr>
-<tr><td>Charjabug</td><td>Level up in New Mauville → Vikavolt<br>Thunder Stone → Vikavolt</td></tr>
+<tr><td>Charjabug</td><td>Thunder Stone → Vikavolt</td></tr>
 <tr><td>Vikavolt</td><td></td></tr>
-<tr><td>Crabrawler</td><td>Level up in Shoal Cave Low Tide Ice Room → Crabominable<br>Ice Stone → Crabominable</td></tr>
+<tr><td>Crabrawler</td><td>Ice Stone → Crabominable</td></tr>
 <tr><td>Crabominable</td><td></td></tr>
 <tr><td>Oricorio</td><td></td></tr>
 <tr><td>Cutiefly</td><td>Level 25 → Ribombee</td></tr>

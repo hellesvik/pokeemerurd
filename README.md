@@ -1,6 +1,6 @@
-# Emerurd: Emerald with Nuzlite rules
+# Emerurd — LeafGreen and FireRed
 
-This is [pokeemerald-expansion](https://github.com/rh-hideout/pokeemerald-expansion) with some changes, adding the below features
+Play through Kanto to the Champion in LeafGreen or FireRed. Start with the [player guide](docs/player/index.md). This fork builds on [pokeemerald-expansion](https://github.com/rh-hideout/pokeemerald-expansion).
 
 ## Fork Changes
 

@@ -52,9 +52,7 @@ and fainted Pokémon are restored.
 Every save also receives a reusable **Portable PC** key item. Its compact PC
 icon opens the Pokémon Storage System directly to **Move Pokémon**, so the
 player can organize their boxes while out in the field.
-It cannot be used anywhere in Ever Grande City, including the Pokémon League
-and its Pokémon Center, or on any floor of Victory Road. In FireRed and LeafGreen, Indigo Plateau and
-Kanto Victory Road also block the Portable PC.
+Victory Road and Indigo Plateau block Portable PC access.
 
 ## Running Shoes
 
@@ -83,7 +81,7 @@ chance, or receive extra experience because of high friendship.
 
 ## Nuzlite and Nuzlocke start
 
-Catch and faint rules become active when Birch (Emerald) or Oak (FRLG) gives the Pokédex, so the
+Catch and faint rules become active when Oak gives the Pokédex, so the
 opening fights cannot cause an immediate rules wipe. These modes also lock the
 battle style to Set.
 
@@ -96,16 +94,6 @@ Choose **LEVEL BOXES TO CAP** from the Pokémon PC main menu to raise Pokémon
 in every stored box to the current level cap. Eggs and Pokémon already at or
 above the cap are skipped, and party Pokémon are unaffected. Level caps are enabled in every startup mode. Levels increase directly without evolution or
 move-learning prompts; existing moves and species are preserved.
-
-## Day Care
-
-All Day Care services are closed in every gameplay preset, including Route 117,
-FRLG Route 5, and Four Island. Pokémon cannot be deposited, trained, or bred,
-and Day Care Eggs cannot be collected. Buildings remain accessible and staff
-explain that the Day Care is closed.
-
-One-time NPC gift Eggs, including Lavaridge's Wynaut, remain available. Eggs
-in the party still hatch normally.
 
 ## Bag capacity
 
@@ -120,41 +108,7 @@ layout across the existing two rotating save slots; older saves are not
 compatible. Legacy external save tools cannot use the old fixed sector layout
 or its eight-bit Items-pocket capacity metadata.
 
-## Trainer rematches and optional battle facilities
-
-Trainer rematch systems are disabled in every preset in Emerald, FireRed, and
-LeafGreen. Match Call no longer schedules trainer or Gym Leader rematches or
-shows rematch indicators. Normal contacts, calls, and required tutorials remain.
-The Vs. Seeker is not awarded and cannot be activated.
-
-Gabby and Ty's battles, route rotation, and interviews remain available, but
-all six parties award zero prize money, including with money bonuses. Their
-victory message displays ₽0. Money-generating moves also award no money.
-
-Battle Frontier, Battle Tents, Trainer Hill, FRLG's Trainer Tower and its grounds,
-and Mossdeep's optional e-Reader battle basement are closed. Their entrances
-are blocked; the Frontier is absent from ferry and Fly destinations. Gifts and
-shops within the closed areas are inaccessible too.
-
-Normal trainer and Gym battles, scripted rival/story battles, Contests, and
-repeat Pokémon League runs remain available.
-
 ## Renewable money restrictions
 
-Money-generating moves retain their battle effects but produce no money.
-Pickup is excluded from randomized abilities. Honey, all Berries, Shoal Salt,
-Shoal Shells and Shell Bells cannot be sold; their purchase prices and effects
-are unchanged. Ash collecting and workshop exchanges, Selphy requests, and
-Lilycove Quiz/Favor Lady activities are disabled. Game Corner games still charge
-wagers but award no coins. Coin purchases and prize exchanges remain available.
-League, lottery, Secret Base, minigame and Winstrate rules are unchanged.
-
-Pay Day, Make It Rain, and G-Max Gold Rush keep their battle effects without
-producing money. Pickup remains a normal species ability when ability
-randomization is off; it cannot be selected by the ability randomizer.
-Berry growing and gifts, Honey Gather, and Shoal Cave collecting still work,
-but their affected rewards cannot be sold. Selphy's rescue is available;
-her repeatable requests are disabled. The Lilycove Contest Lady remains active.
-
-See [Repeatable money sources](repeatable_money_audit.md) for remaining income
-sources and conditions.
+Day Care services, Vs. Seeker rematches and Trainer Tower access are disabled.
+See [money sources](repeatable_money_audit.md).

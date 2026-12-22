@@ -24,6 +24,8 @@ enum ForkEncounterBiomeForTest
     FORK_BIOME_OCEAN,
     FORK_BIOME_BEACH__COAST,
     FORK_BIOME_UNDERWATER,
+    FORK_BIOME_EARLY_LAND,
+    FORK_BIOME_EARLY_WATER,
 };
 
 struct ForkEncounterAssignment
@@ -49,6 +51,18 @@ static u16 GetSpeciesBst(enum Species species)
          + gSpeciesInfo[species].baseSpDefense;
 }
 
+TEST("Early biome species have at most 290 BST")
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sForkBiomePool_EARLY_LAND); i++)
+        EXPECT_LE(GetSpeciesBst(sForkBiomePool_EARLY_LAND[i]), 290);
+
+    for (u32 i = 0; i < ARRAY_COUNT(sForkBiomePool_EARLY_WATER); i++)
+    {
+        EXPECT_NE(sForkBiomePool_EARLY_WATER[i], SPECIES_WISHIWASHI_SOLO);
+        EXPECT_LE(GetSpeciesBst(sForkBiomePool_EARLY_WATER[i]), 290);
+    }
+}
+
 TEST("Every biome assignment has enough distinct candidates in every generation")
 {
     for (u8 generation = GEN_3; generation <= GEN_9; generation++)
@@ -72,6 +86,11 @@ TEST("Every biome assignment has enough distinct candidates in every generation"
                 selected[slot] = ResolveForkRandomizedEncounterSpecies(
                     assignment->mapGroup, assignment->mapNum, assignment->area,
                     encounterSlot, SPECIES_NONE);
+                if (selected[slot] == SPECIES_WISHIWASHI_SOLO)
+                {
+                    EXPECT_LE(assignment->minBst, 398);
+                    EXPECT_GE(assignment->maxBst, 398);
+                }
                 if (selected[slot] == SPECIES_NONE)
                 {
                     Test_MgbaPrintf("Empty biome assignment: gen=%d index=%d map=%d/%d area=%d slot=%d\n",

@@ -1,6 +1,7 @@
 #ifndef GUARD_FORK_RANDOMIZER_CATALOG_H
 #define GUARD_FORK_RANDOMIZER_CATALOG_H
 
+bool8 ForkRandomizerCatalog_IsWithinGeneration(enum Species species, u8 maxGeneration, u16 maxNationalDex);
 bool8 ForkRandomizerCatalog_IsSpeciesAvailable(enum Species species);
 enum Species ForkRandomizerCatalog_GetFamily(enum Species species);
 bool8 ForkRandomizerCatalog_IsFamilyAbilityRandomized(enum Species species);

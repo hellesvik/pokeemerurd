@@ -1,4 +1,4 @@
-# Emerurd Documentation
+# LeafGreen and FireRed documentation
 
 If you are playing the game, start with the [Emerurd Player Guide](./player/index.md).
 It includes setup help, Nuzlite/Nuzlocke rules, randomizer explanations,

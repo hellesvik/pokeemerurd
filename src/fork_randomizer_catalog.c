@@ -34,7 +34,7 @@ static void SetBit(u8 *bits, u16 index)
     bits[index / 8] |= 1 << (index % 8);
 }
 
-static bool8 IsWithinGeneration(enum Species species, u8 maxGeneration, u16 maxNationalDex)
+bool8 ForkRandomizerCatalog_IsWithinGeneration(enum Species species, u8 maxGeneration, u16 maxNationalDex)
 {
     const struct SpeciesInfo *info = &gSpeciesInfo[species];
 
@@ -51,13 +51,33 @@ static bool8 IsWithinGeneration(enum Species species, u8 maxGeneration, u16 maxN
     return TRUE;
 }
 
+// Wild variants can start separate evolution families from the base form.
+static bool8 IsWildForm(enum Species species)
+{
+    switch (species)
+    {
+    case SPECIES_RATTATA_ALOLA:
+    case SPECIES_DIGLETT_ALOLA:
+    case SPECIES_MEOWTH_ALOLA:
+    case SPECIES_MEOWTH_GALAR:
+    case SPECIES_ZIGZAGOON_GALAR:
+    case SPECIES_WOOPER_PALDEA:
+    case SPECIES_BURMY_SANDY:
+    case SPECIES_BURMY_TRASH:
+    case SPECIES_ROCKRUFF_OWN_TEMPO:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
 static bool8 IsOrdinaryCandidate(enum Species species)
 {
     const struct SpeciesInfo *info = &gSpeciesInfo[species];
     u16 bst = info->baseHP + info->baseAttack + info->baseDefense
             + info->baseSpeed + info->baseSpAttack + info->baseSpDefense;
 
-    return (info->formSpeciesIdTable == NULL || info->formSpeciesIdTable[0] == species)
+    return (info->formSpeciesIdTable == NULL || info->formSpeciesIdTable[0] == species || IsWildForm(species))
         && bst >= 100 && bst <= 550
         && !info->isRestrictedLegendary
         && !info->isSubLegendary
@@ -233,22 +253,22 @@ static void BuildCatalog(void)
     {
         const struct Evolution *evolutions;
 
-        if (!IsWithinGeneration(species, catalogGeneration, maxNationalDex))
+        if (!ForkRandomizerCatalog_IsWithinGeneration(species, catalogGeneration, maxNationalDex))
             continue;
         evolutions = gSpeciesInfo[species].evolutions;
         for (u16 i = 0; evolutions != NULL && evolutions[i].method != EVOLUTIONS_END; i++)
-            if (IsWithinGeneration(evolutions[i].targetSpecies, catalogGeneration, maxNationalDex))
+            if (ForkRandomizerCatalog_IsWithinGeneration(evolutions[i].targetSpecies, catalogGeneration, maxNationalDex))
                 JoinFamilies(species, evolutions[i].targetSpecies);
     }
 
     for (species = SPECIES_BULBASAUR; species < NUM_SPECIES; species++)
-        if (IsWithinGeneration(species, catalogGeneration, maxNationalDex))
+        if (ForkRandomizerCatalog_IsWithinGeneration(species, catalogGeneration, maxNationalDex))
             sFamilies[species] = FindFamily(species);
 
     if (randomEncounters)
     {
         for (species = SPECIES_BULBASAUR; species < NUM_SPECIES; species++)
-            if (IsWithinGeneration(species, catalogGeneration, maxNationalDex)
+            if (ForkRandomizerCatalog_IsWithinGeneration(species, catalogGeneration, maxNationalDex)
              && (IsOrdinaryCandidate(species) || IsSpecialStaticCandidate(species)))
                 SetBit(sAvailableSpecies, sFamilies[species]);
     }
@@ -258,7 +278,7 @@ static void BuildCatalog(void)
     // Availability is family-wide: every normal evolution reachable from a
     // candidate source is obtainable, while disconnected alternate forms stay out.
     for (species = SPECIES_BULBASAUR; species < NUM_SPECIES; species++)
-        if (IsWithinGeneration(species, catalogGeneration, maxNationalDex)
+        if (ForkRandomizerCatalog_IsWithinGeneration(species, catalogGeneration, maxNationalDex)
          && GetBit(sAvailableSpecies, sFamilies[species]))
             SetBit(sAvailableSpecies, species);
 

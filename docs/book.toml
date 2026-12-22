@@ -1,11 +1,11 @@
 [book]
 language = "en"
 src = "."
-title = "Emerurd Player Guide"
+title = "Emerurd — LeafGreen and FireRed"
 
 [output.html]
-git-repository-url = "https://github.com/rh-hideout/pokeemerald-expansion"
-edit-url-template = "https://github.com/rh-hideout/pokeemerald-expansion/edit/master/docs/{path}"
+git-repository-url = "https://github.com/hellesvik/pokeemerurd"
+edit-url-template = "https://github.com/hellesvik/pokeemerurd/edit/next/docs/{path}"
 site-url = "/pokeemerurd/"
 
 [preprocessor.fix_links]

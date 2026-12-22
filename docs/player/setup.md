@@ -1,6 +1,6 @@
 # New-Game Setup
 
-The feature menu appears before Birch's introduction. Press START to save the
+The feature menu appears before Oak's introduction. Press START to save the
 choices for the playthrough.
 
 ## Presets
@@ -54,8 +54,6 @@ grants.
 
 ## Tips for new players
 
-- Check key items as soon as possible. They are useful.
-- Catch and faint rules begin when Birch gives the Pokédex.
-- Old Rod is available in Olddale in this romhack.
-- You can "more remember" always.
-- NPC trades are cool if you get a wobuffet or unknown.
+- Pick up the Old Rod from the woman in Viridian Mart.
+- Use Infinite Rare Candy to bring a replacement up to the cap.
+- Check Catch Log after receiving the Pokédex from Oak.

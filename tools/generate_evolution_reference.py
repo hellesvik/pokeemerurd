@@ -300,8 +300,8 @@ def _condition_text(condition: str) -> str:
         return f"after defeating {args[-1]} {_title_constant(args[0], 'SPECIES_')} holding {item}"
     if kind == "IF_REGION": return "in " + _title_constant(args[0], "REGION_")
     if kind == "IF_NOT_REGION": return "outside " + _title_constant(args[0], "REGION_")
-    if kind == "IF_IN_TRICK_HOUSE": return "in the Trick House"
-    if kind == "IF_NOT_IN_TRICK_HOUSE": return "outside the Trick House"
+    if kind == "IF_IN_TRICK_HOUSE": return "in the Fighting Dojo in Saffron City"
+    if kind == "IF_NOT_IN_TRICK_HOUSE": return "outside the Fighting Dojo in Saffron City"
     if kind == "IF_AMPED_NATURE": return "with an Amped-form nature"
     if kind == "IF_LOW_KEY_NATURE": return "with a Low Key-form nature"
     if kind.startswith("IF_PID_"): return "based on its personality value"
@@ -311,6 +311,9 @@ def _condition_text(condition: str) -> str:
 def _format_evolution(group: str, names: dict[str, str], source: str = "") -> str | None:
     values = _split_top_level(group)
     if len(values) < 3 or values[0] == "EVO_NONE":
+        return None
+    # These location evolutions have stone alternatives in Kanto.
+    if any(place in group for place in ("MAPSEC_NEW_MAUVILLE", "MAP_PETALBURG_WOODS", "MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM")):
         return None
     method, param, target = values[:3]
     target_name = EVOLUTION_TARGET_OVERRIDES.get(target, names.get(target, _title_constant(target, "SPECIES_")))
@@ -394,7 +397,7 @@ def render_markdown(entries: list[EvolutionEntry]) -> str:
         "# Pokémon Evolution Reference", "",
         "This page is generated from the game's species data. It lists every National Dex Pokémon enabled in the fork, plus separately named regional forms. Battle-only and cosmetic forms are folded into their base Pokémon so the table stays useful to players.", "",
         "Regional forms are listed under the generation in which that form debuted. When an evolution only works for a particular non-regional form, the required form is stated in the method. The evolution method column is empty when that Pokémon cannot evolve; multiple methods are shown on separate lines.", "",
-        "For regional branch evolutions that normally require being in Alola, Galar, or Hisui, this game uses the Trick House as the regional location. All other listed requirements—such as level, evolution item, time of day, known move, or weather—still apply.", "",
+        "For regional branch evolutions that normally require being in Alola, Galar, or Hisui, this game uses the Fighting Dojo in Saffron City as the regional location. All other listed requirements—such as level, evolution item, time of day, known move, or weather—still apply.", "",
         '<div class="table-scroll">', "<table>",
         "<thead><tr><th>Pokémon</th><th>Evolution method</th></tr></thead>", "<tbody>",
     ]

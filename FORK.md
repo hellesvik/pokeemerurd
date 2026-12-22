@@ -1,4 +1,4 @@
-# Emerurd fork rules
+# LeafGreen and FireRed fork rules
 
 Emerurd is based on `pokeemerald-expansion` and adds configurable Nuzlite,
 Nuzlocke, randomizer, and quality-of-life features.
@@ -22,9 +22,4 @@ The detailed, player-facing documentation is organized in
 - Wild Pokémon without held items and guaranteed permitted Safari Ball catches.
 - Closed Day Cares and optional battle facilities, disabled rematches, and renewable money restrictions.
 
-The Sealed Chamber unlock no longer requires Wailord and Relicanth in the
-player's party.
-
-## Developer reference
-
-Implementation files and tests are linked from the individual feature pages.
+[Planned Champion-run balance](docs/fork/balance.md)

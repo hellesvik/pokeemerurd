@@ -57,6 +57,36 @@ BIOME_ORDER = (
     "Ocean",
     "Beach and Coast",
     "Underwater",
+    "Early Land",
+    "Early Water",
+)
+
+# Curated habitats for eligible species with a BST of 290 or less, using
+# the current species stats. Amphibious and shoreline species can use both.
+EARLY_LAND_SPECIES = frozenset(
+    """
+    APPLIN AZURILL BIDOOF BLIPBUG BONSLY BOUNSWEET BRAMBLIN BUDEW BUNNELBY BURMY_PLANT
+    BURMY_SANDY BURMY_TRASH CASCOON CATERPIE CHARCADET CHERUBI CHEWTLE CHINGLING CLEFFA
+    COMBEE COTTONEE DEWPIDER DIGLETT DIGLETT_ALOLA DITTO DREEPY EKANS FLETCHLING FLITTLE
+    FOMANTIS GOSSIFLEUR GOTHITA GREAVARD HAPPINY HATENNA HELIOPTILE HOOTHOOT HOPPIP
+    IGGLYBUFF IMPIDIMP INKAY JIGGLYPUFF KAKUNA KIRLIA KRICKETOT LECHONK LEDYBA LILLIPUP
+    LITWICK LOTAD MAKUHITA MAREEP MARILL MEDITITE MEOWTH MEOWTH_ALOLA MEOWTH_GALAR
+    METAPOD MILCERY MORELULL NACLI NICKIT NIDORAN_F NIDORAN_M NINCADA NOIBAT NYMBLE PARAS
+    PATRAT PAWMI PETILIL PICHU PIDGEY PIDOVE PIKIPEK PINECO POOCHYENA PURRLOIN RALTS
+    RATTATA RATTATA_ALOLA RELLOR RIOLU ROCKRUFF ROCKRUFF_OWN_TEMPO ROGGENROLA ROLYCOLY
+    ROOKIDEE SCATTERBUG SEEDOT SENTRET SHEDINJA SHINX SHROODLE SILCOON SKITTY SKWOVET
+    SLAKOTH SLUGMA SMEARGLE SMOLIV SNOM SOLOSIS SPEAROW SPEWPA SPHEAL SPINARAK STARLY
+    STEENEE SUNKERN SURSKIT SWINUB TADBULB TAILLOW TAROUNTULA TOGEPI TOXEL TRAPINCH
+    TYNAMO TYROGUE VENIPEDE WATTREL WEEDLE WHISMUR WIGLETT WIMPOD WINGULL WOOLOO WOOPER
+    WOOPER_PALDEA WURMPLE WYNAUT YAMPER YUNGOOS ZIGZAGOON ZIGZAGOON_GALAR ZUBAT
+    """.split()
+)
+EARLY_WATER_SPECIES = frozenset(
+    """
+    ARROKUDA AZURILL BARBOACH BIDOOF CHEWTLE DEWPIDER DREEPY FEEBAS INKAY LOTAD MAGIKARP
+    MARILL SPHEAL SURSKIT TADBULB TYNAMO WATTREL WIGLETT WIMPOD WINGULL WOOPER
+    WOOPER_PALDEA
+    """.split()
 )
 
 # Unlike the broad type-derived biomes, Underwater is intentionally curated.
@@ -146,11 +176,25 @@ MACRO_INITIALIZER_SPECIES = {
 }
 
 
-# These forms are independently obtainable in the wild and should receive the
-# same biome membership as their canonical species. Other alternate forms stay
-# excluded unless they are intentionally added here.
+# Form-specific typings determine membership in the general biome pools.
 WILD_FORM_VARIANTS = {
     "DEERLING_SPRING": ("DEERLING_SUMMER", "DEERLING_AUTUMN", "DEERLING_WINTER"),
+    "BURMY_PLANT": ("BURMY_SANDY", "BURMY_TRASH"),
+    "ROCKRUFF": ("ROCKRUFF_OWN_TEMPO",),
+    "RATTATA": ("RATTATA_ALOLA",),
+    "DIGLETT": ("DIGLETT_ALOLA",),
+    "MEOWTH": ("MEOWTH_ALOLA", "MEOWTH_GALAR"),
+    "ZIGZAGOON": ("ZIGZAGOON_GALAR",),
+    "WOOPER": ("WOOPER_PALDEA",),
+}
+
+REGIONAL_TYPES = {
+    "RATTATA_ALOLA": ("DARK", "NORMAL"),
+    "DIGLETT_ALOLA": ("GROUND", "STEEL"),
+    "MEOWTH_ALOLA": ("DARK",),
+    "MEOWTH_GALAR": ("STEEL",),
+    "ZIGZAGOON_GALAR": ("DARK", "NORMAL"),
+    "WOOPER_PALDEA": ("POISON", "GROUND"),
 }
 
 
@@ -217,6 +261,10 @@ def species_biomes(species: Species) -> tuple[str, ...]:
     biomes = {biome for species_type in species.types for biome in TYPE_BIOMES[species_type]}
     if species.constant in UNDERWATER_SPECIES:
         biomes.add("Underwater")
+    if species.constant in EARLY_LAND_SPECIES:
+        biomes.add("Early Land")
+    if species.constant in EARLY_WATER_SPECIES:
+        biomes.add("Early Water")
     return tuple(biome for biome in BIOME_ORDER if biome in biomes)
 
 
@@ -226,7 +274,7 @@ def write_csv(species: list[Species]) -> int:
     for canonical, variants in WILD_FORM_VARIANTS.items():
         source = canonical_by_constant[canonical]
         eligible.extend(
-            Species(variant, source.name, source.national_dex, source.types, False)
+            Species(variant, source.name, source.national_dex, REGIONAL_TYPES.get(variant, source.types), False)
             for variant in variants
         )
     entries_by_biome: dict[str, list[Species]] = defaultdict(list)

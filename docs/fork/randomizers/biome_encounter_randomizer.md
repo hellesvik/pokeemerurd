@@ -13,6 +13,8 @@ The shared catalog contains these pools. Some have no Kanto assignments.
 - Grassland
 - Forest
 - Bug Forest
+- Woodland
+- Damp Grassland
 - Cave
 - Fairy Cave
 - Mountain (legacy maps only)
@@ -131,7 +133,7 @@ Clefairy belongs to Fairy Cave but exceeds Mt. Moon's limit at 323 BST.
 
 ## Rainy encounters around Cerulean
 
-Cerulean City and Routes 5, 24 and 25 use Rainy Land in grass and standard
+Cerulean City and Routes 24 and 25 use Rainy Land in grass and standard
 rain (`WEATHER_RAIN`) outdoors. Cerulean City and Routes 24 and 25 also use
 Rainy Water for Surf and fishing. Cerulean Gym retains its indoor weather.
 
@@ -143,7 +145,7 @@ for the full lists.
 
 These counts show eligible species with all nine generations enabled, using
 the current BST bands before randomized slot selection. Electrike and Wattrel
-are the only Electric types within all four grass ranges. Manectric and
+are the only Electric types within these grass ranges. Manectric and
 Kilowattrel remain in the pool above the current caps.
 
 | Location | Grass BST | Rainy Land | Rainy Water Surf | Rainy Water fishing |
@@ -151,7 +153,22 @@ Kilowattrel remain in the pool above the current caps.
 | Cerulean City | 220–320 | 26 | 24 | 23 |
 | Route 24 | 220–320 | 26 | 24 | 23 |
 | Route 25 | 230–330 | 27 | 24 | 23 |
-| Route 5 | 240–340 | 28 | — | — |
 
 Water encounters use 150–400 BST. Wattrel qualifies for Surf through its
-Flying type. Fishing requires a Water type. Route 5 has only grass encounters.
+Flying type. Fishing requires a Water type.
+
+## Woodland and Damp Grassland
+
+Woodland mixes 162 forest and meadow species. Route 5 uses Damp Grassland,
+the union of Woodland and Rainy Land. The 12 shared entries appear once,
+giving 220 candidates before BST and generation filters.
+
+| Location | Grass biome | BST | Eligible with all generations |
+|---|---|---:|---:|
+| Route 5 | Damp Grassland | 240–340 | 149 |
+| Routes 6 and 11 | Woodland | 250–350 | 143 |
+| Routes 7 and 8 | Woodland | 280–380 | 123 |
+
+Route 5 has only grass encounters. Rain fades from ten active drops in
+Cerulean to five on Route 5 and returns to ten on the way back. Battles
+use standard rain. Route 6 keeps Freshwater and Route 11 keeps Ocean.

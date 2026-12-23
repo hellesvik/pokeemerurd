@@ -35,6 +35,8 @@ enum ForkEncounterBiomeForTest
     FORK_BIOME_RAINY_LAND,
     FORK_BIOME_RAINY_WATER,
     FORK_BIOME_BUG_FOREST,
+    FORK_BIOME_WOODLAND,
+    FORK_BIOME_DAMP_GRASSLAND,
 };
 
 struct ForkEncounterAssignment
@@ -121,7 +123,7 @@ TEST("Rainy biomes have enough eligible species across generations")
 
     for (u8 generation = GEN_3; generation <= GEN_9; generation++)
     {
-        u32 land[3] = {0};
+        u32 land[2] = {0};
         u32 surf = 0, fishing = 0;
         ForkConfigureGameplayOptions(FALSE, FALSE, FORK_FAINT_RULE_WHITEOUT,
             FALSE, FALSE, FALSE, FALSE, FALSE, TRUE, FALSE, generation, TRUE, FALSE);
@@ -136,7 +138,7 @@ TEST("Rainy biomes have enough eligible species across generations")
             if (gSpeciesInfo[species].types[0] == TYPE_ELECTRIC || gSpeciesInfo[species].types[1] == TYPE_ELECTRIC)
                 EXPECT(species == SPECIES_ELECTRIKE || species == SPECIES_MANECTRIC
                     || species == SPECIES_WATTREL || species == SPECIES_KILOWATTREL);
-            // Cerulean and Route 24, Route 25, Route 5.
+            // Cerulean and Route 24, then Route 25.
             for (u32 j = 0; j < ARRAY_COUNT(land); j++)
                 if (bst >= 220 + 10 * j && bst <= 320 + 10 * j)
                     land[j]++;
@@ -160,10 +162,54 @@ TEST("Rainy biomes have enough eligible species across generations")
         {
             EXPECT_EQ(land[0], 26);
             EXPECT_EQ(land[1], 27);
-            EXPECT_EQ(land[2], 28);
             EXPECT_EQ(surf, 24);
             EXPECT_EQ(fishing, 23);
         }
+    }
+}
+
+TEST("Woodland and Damp Grassland retain their route-specific encounter variety")
+{
+    static const struct
+    {
+        u16 map;
+        u8 biome;
+        u16 minBst;
+        u16 count;
+    } routes[] = {
+        {MAP_ROUTE5, FORK_BIOME_DAMP_GRASSLAND, 240, 149},
+        {MAP_ROUTE6, FORK_BIOME_WOODLAND, 250, 143},
+        {MAP_ROUTE7, FORK_BIOME_WOODLAND, 280, 123},
+        {MAP_ROUTE8, FORK_BIOME_WOODLAND, 280, 123},
+        {MAP_ROUTE11, FORK_BIOME_WOODLAND, 250, 143},
+    };
+
+    for (u32 i = 0; i < ARRAY_COUNT(routes); i++)
+    {
+        u32 matches = 0;
+        for (u32 j = 0; j < ARRAY_COUNT(sForkEncounterAssignments); j++)
+        {
+            const struct ForkEncounterAssignment *entry = &sForkEncounterAssignments[j];
+            if (entry->area != WILD_AREA_LAND || entry->mapGroup != MAP_GROUP(routes[i].map)
+             || entry->mapNum != MAP_NUM(routes[i].map))
+                continue;
+            matches++;
+            EXPECT_EQ(entry->biome, routes[i].biome);
+            EXPECT_EQ(entry->minBst, routes[i].minBst);
+            EXPECT_EQ(entry->maxBst, routes[i].minBst + 100);
+            bool8 mixed = entry->biome == FORK_BIOME_DAMP_GRASSLAND;
+            const enum Species *pool = mixed ? sForkBiomePool_DAMP_GRASSLAND : sForkBiomePool_WOODLAND;
+            u32 size = mixed ? ARRAY_COUNT(sForkBiomePool_DAMP_GRASSLAND) : ARRAY_COUNT(sForkBiomePool_WOODLAND);
+            u32 eligible = 0;
+            for (u32 k = 0; k < size; k++)
+            {
+                u16 bst = GetSpeciesBst(pool[k]);
+                if (bst >= entry->minBst && bst <= entry->maxBst)
+                    eligible++;
+            }
+            EXPECT_EQ(eligible, routes[i].count);
+        }
+        EXPECT_EQ(matches, 1);
     }
 }
 

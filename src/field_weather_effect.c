@@ -472,6 +472,11 @@ static const struct SpriteSheet sRainSpriteSheet =
     .tag = GFXTAG_RAIN,
 };
 
+static u8 GetMapRainDensity(void)
+{
+    return gMapHeader.regionMapSectionId == MAPSEC_ROUTE_5 ? 5 : 10;
+}
+
 void Rain_InitVars(void)
 {
     gWeatherPtr->initStep = 0;
@@ -479,7 +484,7 @@ void Rain_InitVars(void)
     gWeatherPtr->rainSpriteVisibleCounter = 0;
     gWeatherPtr->rainSpriteVisibleDelay = 8;
     gWeatherPtr->isDownpour = FALSE;
-    gWeatherPtr->targetRainSpriteCount = 10;
+    gWeatherPtr->targetRainSpriteCount = GetMapRainDensity();
     gWeatherPtr->targetColorMapIndex = 3;
     gWeatherPtr->colorMapStepDelay = 20;
     SetRainStrengthFromSoundEffect(SE_RAIN);
@@ -507,7 +512,10 @@ void Rain_Main(void)
             gWeatherPtr->initStep++;
         break;
     case 2:
-        if (!UpdateVisibleRainSprites())
+    case 3:
+        // Cerulean and Route 5 share WEATHER_RAIN across a seamless map connection.
+        gWeatherPtr->targetRainSpriteCount = min(GetMapRainDensity(), gWeatherPtr->rainSpriteCount);
+        if (!UpdateVisibleRainSprites() && gWeatherPtr->initStep == 2)
         {
             gWeatherPtr->weatherGfxLoaded = TRUE;
             gWeatherPtr->initStep++;

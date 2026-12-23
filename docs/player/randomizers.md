@@ -11,15 +11,16 @@ Each map and method receives its own deterministic selections for that save.
 | Encounter type | Species and slot rules |
 | --- | --- |
 | Land, including grass and cave floors | Three distinct species from the map's biome and BST range. The normal twelve weighted slots repeat those three species. No additional type requirement. |
-| Surf | Three distinct Water- or Flying-type species from the map's biome and BST range. The normal five weighted slots repeat those three species. |
-| Fishing | Six distinct Water-type species from the map's biome and BST range: two for the Old Rod, two for the Good Rod, and two for the Super Rod. Each rod repeats its pair across its normal weighted slots. |
+| Surf | Three distinct species from the map's biome and BST range. The normal five weighted slots repeat those three species. |
+| Fishing | Six distinct species from the map's biome and BST range, two per rod. Each rod repeats its pair across its normal weighted slots. |
 | Rock Smash | Three distinct Rock-, Ground-, or Steel-type species from the map's biome and BST range. The normal weighted slots repeat those three species. |
 | Hatched Eggs | One first-stage species that can evolve, selected from any biome using BST 100–550. Species with no evolutions are excluded. The result is chosen when the Egg hatches. Ordinary special-species exclusions apply. |
 
 Wishiwashi counts as **398 BST** for wild encounter ranges, averaging Solo and School forms.
 
-In Pallet Town, Viridian City and Route 22, Surf can select any Early Water species within
-the local range. Fishing also accepts Azurill in these waters.
+Surf and fishing have no type restrictions. Vermilion City assigns a separate
+coastal pool to each method. Where the methods share a biome, both can draw
+from its full eligible roster.
 
 Oak offers three distinct seeded starters. See [gifts, trades and fossils](../fork/randomizers/gift_pokemon_and_fossils.md)
 and [current encounter ranges](../fork/reference/biome_encounter_assignments.csv).

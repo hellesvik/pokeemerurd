@@ -37,6 +37,9 @@ enum ForkEncounterBiomeForTest
     FORK_BIOME_BUG_FOREST,
     FORK_BIOME_WOODLAND,
     FORK_BIOME_DAMP_GRASSLAND,
+    FORK_BIOME_COASTAL_LAND,
+    FORK_BIOME_COASTAL_SURF,
+    FORK_BIOME_COASTAL_FISHING,
 };
 
 struct ForkEncounterAssignment
@@ -124,7 +127,7 @@ TEST("Rainy biomes have enough eligible species across generations")
     for (u8 generation = GEN_3; generation <= GEN_9; generation++)
     {
         u32 land[2] = {0};
-        u32 surf = 0, fishing = 0;
+        u32 waterCount = 0;
         ForkConfigureGameplayOptions(FALSE, FALSE, FORK_FAINT_RULE_WHITEOUT,
             FALSE, FALSE, FALSE, FALSE, FALSE, TRUE, FALSE, generation, TRUE, FALSE);
         u16 maxDex = GetForkMaxNationalDex();
@@ -149,21 +152,16 @@ TEST("Rainy biomes have enough eligible species across generations")
             u16 bst = GetSpeciesBst(species);
             if (bst < 150 || bst > 400 || !ForkRandomizerCatalog_IsWithinGeneration(species, generation, maxDex))
                 continue;
-            bool8 water = gSpeciesInfo[species].types[0] == TYPE_WATER || gSpeciesInfo[species].types[1] == TYPE_WATER;
-            bool8 flying = gSpeciesInfo[species].types[0] == TYPE_FLYING || gSpeciesInfo[species].types[1] == TYPE_FLYING;
-            surf += water || flying;
-            fishing += water;
+            waterCount++;
         }
         for (u32 j = 0; j < ARRAY_COUNT(land); j++)
             EXPECT_GE(land[j], 11);
-        EXPECT_GE(surf, 15);
-        EXPECT_GE(fishing, 15);
+        EXPECT_GE(waterCount, 15);
         if (generation == GEN_9)
         {
             EXPECT_EQ(land[0], 26);
             EXPECT_EQ(land[1], 27);
-            EXPECT_EQ(surf, 24);
-            EXPECT_EQ(fishing, 23);
+            EXPECT_EQ(waterCount, 24);
         }
     }
 }
@@ -249,6 +247,44 @@ TEST("Viridian Forest keeps a Bug-heavy pool in every generation")
         EXPECT_GE(bugs * 10, total * 7);
         EXPECT_LT(bugs, total);
     }
+}
+
+TEST("Vermilion City uses coastal pools for grass, Surf and fishing")
+{
+    u32 grass = 0, surf = 0, fishing = 0;
+    u32 candidates = 0;
+    for (u32 i = 0; i < ARRAY_COUNT(sForkBiomePool_COASTAL_LAND); i++)
+    {
+        u16 bst = GetSpeciesBst(sForkBiomePool_COASTAL_LAND[i]);
+        if (bst >= 250 && bst <= 350)
+            candidates++;
+    }
+    EXPECT_EQ(candidates, 79);
+
+    for (u32 i = 0; i < ARRAY_COUNT(sForkEncounterAssignments); i++)
+    {
+        const struct ForkEncounterAssignment *entry = &sForkEncounterAssignments[i];
+        if (entry->mapGroup != MAP_GROUP(MAP_VERMILION_CITY) || entry->mapNum != MAP_NUM(MAP_VERMILION_CITY))
+            continue;
+        if (entry->area == WILD_AREA_LAND)
+        {
+            EXPECT_EQ(entry->biome, FORK_BIOME_COASTAL_LAND);
+            EXPECT_EQ(entry->minBst, 250);
+            EXPECT_EQ(entry->maxBst, 350);
+            grass++;
+        }
+        else
+        {
+            EXPECT_EQ(entry->biome, entry->area == WILD_AREA_WATER ? FORK_BIOME_COASTAL_SURF : FORK_BIOME_COASTAL_FISHING);
+            EXPECT_EQ(entry->minBst, 150);
+            EXPECT_EQ(entry->maxBst, 400);
+            surf += entry->area == WILD_AREA_WATER;
+            fishing += entry->area == WILD_AREA_FISHING;
+        }
+    }
+    EXPECT_EQ(grass, 1);
+    EXPECT_EQ(surf, 1);
+    EXPECT_EQ(fishing, 1);
 }
 
 TEST("Every biome assignment has enough distinct candidates in every generation")
@@ -415,18 +451,32 @@ TEST("Surf randomizer can select non-Water Flying Pokémon")
     EXPECT(foundFlyingNonWater);
 }
 
-TEST("Fishing randomizer remains Water-only")
+TEST("Coastal Surf and fishing accept non-Water non-Flying species from their own pools")
 {
-    for (u32 seed = 1; seed <= 32; seed++)
+    static const enum WildPokemonArea methods[] = { WILD_AREA_WATER, WILD_AREA_FISHING };
+    ForkConfigureGameplayOptions(FALSE, FALSE, FORK_FAINT_RULE_WHITEOUT,
+        FALSE, FALSE, FALSE, FALSE, FALSE, TRUE, FALSE, GEN_9, TRUE, FALSE);
+    for (u32 i = 0; i < ARRAY_COUNT(methods); i++)
     {
-        gSaveBlock3Ptr->forkEncounterRandomizerSeed = seed;
-        for (u8 slot = 0; slot < FISH_WILD_COUNT; slot++)
+        bool8 surf = methods[i] == WILD_AREA_WATER;
+        const enum Species *pool = surf ? sForkBiomePool_COASTAL_SURF : sForkBiomePool_COASTAL_FISHING;
+        u32 count = surf ? ARRAY_COUNT(sForkBiomePool_COASTAL_SURF) : ARRAY_COUNT(sForkBiomePool_COASTAL_FISHING);
+        bool8 found = FALSE;
+        for (u32 seed = 1; seed <= 128; seed++)
         {
+            gSaveBlock3Ptr->forkEncounterRandomizerSeed = seed;
             enum Species species = ResolveForkRandomizedEncounterSpecies(
-                MAP_GROUP(MAP_ROUTE118), MAP_NUM(MAP_ROUTE118), WILD_AREA_FISHING, slot, SPECIES_TENTACOOL);
-
-            EXPECT(gSpeciesInfo[species].types[0] == TYPE_WATER || gSpeciesInfo[species].types[1] == TYPE_WATER);
+                MAP_GROUP(MAP_VERMILION_CITY), MAP_NUM(MAP_VERMILION_CITY), methods[i], 0, SPECIES_NONE);
+            u32 j = 0;
+            while (j < count && pool[j] != species)
+                j++;
+            EXPECT_LT(j, count);
+            enum Type type1 = gSpeciesInfo[species].types[0];
+            enum Type type2 = gSpeciesInfo[species].types[1];
+            if (type1 != TYPE_WATER && type2 != TYPE_WATER && type1 != TYPE_FLYING && type2 != TYPE_FLYING)
+                found = TRUE;
         }
+        EXPECT(found);
     }
 }
 

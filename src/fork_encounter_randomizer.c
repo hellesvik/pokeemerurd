@@ -36,6 +36,9 @@ enum ForkEncounterBiome
     FORK_BIOME_BUG_FOREST,
     FORK_BIOME_WOODLAND,
     FORK_BIOME_DAMP_GRASSLAND,
+    FORK_BIOME_COASTAL_LAND,
+    FORK_BIOME_COASTAL_SURF,
+    FORK_BIOME_COASTAL_FISHING,
 };
 
 struct ForkEncounterAssignment
@@ -121,28 +124,18 @@ static const enum Species *GetBiomePool(u8 biome, u16 *count)
     case FORK_BIOME_BUG_FOREST: *count = ARRAY_COUNT(sForkBiomePool_BUG_FOREST); return sForkBiomePool_BUG_FOREST;
     case FORK_BIOME_WOODLAND: *count = ARRAY_COUNT(sForkBiomePool_WOODLAND); return sForkBiomePool_WOODLAND;
     case FORK_BIOME_DAMP_GRASSLAND: *count = ARRAY_COUNT(sForkBiomePool_DAMP_GRASSLAND); return sForkBiomePool_DAMP_GRASSLAND;
+    case FORK_BIOME_COASTAL_LAND: *count = ARRAY_COUNT(sForkBiomePool_COASTAL_LAND); return sForkBiomePool_COASTAL_LAND;
+    case FORK_BIOME_COASTAL_SURF: *count = ARRAY_COUNT(sForkBiomePool_COASTAL_SURF); return sForkBiomePool_COASTAL_SURF;
+    case FORK_BIOME_COASTAL_FISHING: *count = ARRAY_COUNT(sForkBiomePool_COASTAL_FISHING); return sForkBiomePool_COASTAL_FISHING;
     default: *count = ARRAY_COUNT(sForkBiomePool_BEACH__COAST); return sForkBiomePool_BEACH__COAST;
     }
 }
 
-static bool8 IsMethodCompatible(enum Species species, enum WildPokemonArea area, u8 biome)
+static bool8 IsRockSmashSpecies(enum Species species)
 {
     enum Type type1 = gSpeciesInfo[species].types[0];
     enum Type type2 = gSpeciesInfo[species].types[1];
-    // The curated pool includes aquatic non-Water types. Azurill supplies
-    // the sixth distinct fishing species at 250 BST through Generation 3.
-    if (biome == FORK_BIOME_EARLY_WATER
-     && (area == WILD_AREA_WATER || (area == WILD_AREA_FISHING && species == SPECIES_AZURILL)))
-        return TRUE;
-    if (area == WILD_AREA_WATER && biome == FORK_BIOME_UNDERWATER)
-        return TRUE;
-    if (area == WILD_AREA_WATER)
-        return type1 == TYPE_WATER || type2 == TYPE_WATER || type1 == TYPE_FLYING || type2 == TYPE_FLYING;
-    if (area == WILD_AREA_FISHING)
-        return type1 == TYPE_WATER || type2 == TYPE_WATER;
-    if (area == WILD_AREA_ROCKS)
-        return type1 == TYPE_ROCK || type2 == TYPE_ROCK || type1 == TYPE_GROUND || type2 == TYPE_GROUND || type1 == TYPE_STEEL || type2 == TYPE_STEEL;
-    return TRUE;
+    return type1 == TYPE_ROCK || type2 == TYPE_ROCK || type1 == TYPE_GROUND || type2 == TYPE_GROUND || type1 == TYPE_STEEL || type2 == TYPE_STEEL;
 }
 
 static bool8 IsAlreadySelected(enum Species species, const enum Species *selected, u8 selectedCount)
@@ -222,7 +215,7 @@ static enum Species SelectEncounterSpecies(const struct ForkEncounterAssignment 
         if (IsRegularEncounterSpecies(species)
          && bst >= assignment->minBst
          && bst <= assignment->maxBst
-         && IsMethodCompatible(species, area, assignment->biome)
+         && (area != WILD_AREA_ROCKS || IsRockSmashSpecies(species))
          && !IsAlreadySelected(species, selected, selectedCount))
             return species;
     }

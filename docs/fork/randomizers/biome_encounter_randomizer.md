@@ -21,7 +21,10 @@ The shared catalog contains these pools. Some have no Kanto assignments.
 - Mountain Land
 - Mountain Water
 - Desert
-- Beach/coast
+- Beach/coast (legacy maps only)
+- Coastal Land
+- Coastal Surf
+- Coastal Fishing
 - Marsh/swamp
 - Volcanic
 - Snow/ice
@@ -44,8 +47,7 @@ Early Land and Early Water share shoreline species and include Pokémon up to 29
 Pallet Town, Viridian City and Route 1 use Early Land at 150–250 BST.
 Pallet Town and Viridian City also use Early Water at 150–250 BST.
 Routes 2 and 22 use Early Land at 170–290 BST. Route 22 also uses
-Early Water at the same range. Surf draws from the full curated Early Water pool.
-Fishing accepts Water types and Azurill there so six species qualify even through Gen 3.
+Early Water at the same range. Surf and fishing both draw from the full Early Water pool.
 
 All eleven Kanto towns, cities and Indigo Plateau contain wild encounter grass.
 The land tables use each location's existing biome and BST range with wild
@@ -98,7 +100,7 @@ randomizer selects each map's slots. Counts include distinct forms.
 | Pewter City grass | 180–280 | 22 |
 | Route 3 grass | 190–290 | 24 |
 | Route 4 grass | 210–310 | 37 |
-| Route 4 Surf and fishing | 150–400 | 20 each |
+| Route 4 Surf and fishing | 150–400 | 22 each |
 
 **Pewter City and both routes** share Bunnelby, Cleffa, Diglett, Alolan Diglett,
 Fletchling, Makuhita, Meditite, Nacli, Noibat, Poochyena, Rockruff, Own Tempo
@@ -110,11 +112,10 @@ Whismur, Wooloo and Zubat.
 **Route 4 grass** additionally includes Bagon, Binacle, Geodude, Gible,
 Jangmo-o, Larvitar, Machop, Mankey, Numel, Sandshrew, Swablu, Timburr and Tinkatink.
 
-**Route 4 Surf and fishing** both draw from Barboach, Binacle, Buizel,
-Chewtle, Corphish, Dewpider, Ducklett, Feebas, Goldeen, Magikarp, Marill,
+**Route 4 Surf and fishing** both draw from Azurill, Barboach, Binacle, Buizel,
+Chewtle, Corphish, Dewpider, Dratini, Ducklett, Feebas, Goldeen, Magikarp, Marill,
 Mudkip, Palpitoad, Poliwag, Poliwhirl, Psyduck, Squirtle, Surskit, Tympole
-and Wooper. Dratini belongs to Mountain Water but its Dragon typing excludes
-it from Surf (Water or Flying) and fishing (Water).
+and Wooper.
 
 ## Fairy Cave in Mt. Moon
 
@@ -150,12 +151,11 @@ Kilowattrel remain in the pool above the current caps.
 
 | Location | Grass BST | Rainy Land | Rainy Water Surf | Rainy Water fishing |
 |---|---:|---:|---:|---:|
-| Cerulean City | 220–320 | 26 | 24 | 23 |
-| Route 24 | 220–320 | 26 | 24 | 23 |
-| Route 25 | 230–330 | 27 | 24 | 23 |
+| Cerulean City | 220–320 | 26 | 24 | 24 |
+| Route 24 | 220–320 | 26 | 24 | 24 |
+| Route 25 | 230–330 | 27 | 24 | 24 |
 
-Water encounters use 150–400 BST. Wattrel qualifies for Surf through its
-Flying type. Fishing requires a Water type.
+Water encounters use 150–400 BST. Wattrel qualifies for both methods.
 
 ## Woodland and Damp Grassland
 
@@ -172,3 +172,23 @@ giving 220 candidates before BST and generation filters.
 Route 5 has only grass encounters. Rain fades from ten active drops in
 Cerulean to five on Route 5 and returns to ten on the way back. Battles
 use standard rain. Route 6 keeps Freshwater and Route 11 keeps Ocean.
+
+## Vermilion City
+
+Coastal Land includes 229 entries across tide pools, estuary mudflats, dunes,
+coastal vegetation, windswept bluffs and working docks. Choose species by
+habitat suitability before applying the route’s BST limits. Pool sizes can
+vary freely across biomes.
+Coastal Surf has 147 entries including seabirds, surface swimmers and
+shoreline wildlife. Coastal Fishing has 115 entries concentrated around
+fish, crustaceans, reef and seabed species. Both include Inkay and Dratini.
+Wingull is exclusive to Surf and Tynamo to fishing among these two pools.
+
+| Method | Biome | BST | Eligible entries with all generations |
+|---|---|---:|---:|
+| Grass | Coastal Land | 250–350 | 79 |
+| Surf | Coastal Surf | 150–400 | 61 |
+| Fishing | Coastal Fishing | 150–400 | 47 |
+
+Grass offers 75 distinct species across 79 entries, counting regional forms
+of Rattata, Meowth and Diglett separately. Wishiwashi qualifies for both at its mixed BST of 398.

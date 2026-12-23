@@ -15,10 +15,11 @@ ENCOUNTERS = ROOT / "src/data/wild_encounters.json"
 OUTPUT = ROOT / "src/data/fork_biome_encounter_data.h"
 ASSIGNMENTS_CSV = ROOT / "docs/fork/reference/biome_encounter_assignments.csv"
 
-BIOMES = ("City", "Grassland", "Forest", "Mountain", "Cave", "Desert", "Volcanic", "Snow and Ice", "Marsh and Swamp", "Freshwater", "Ocean", "Beach and Coast", "Underwater", "Early Land", "Early Water", "Snow Land", "Snow Water", "Mountain Land", "Mountain Water", "Fairy Cave", "Rainy Land", "Rainy Water", "Bug Forest", "Woodland", "Damp Grassland")
+BIOMES = ("City", "Grassland", "Forest", "Mountain", "Cave", "Desert", "Volcanic", "Snow and Ice", "Marsh and Swamp", "Freshwater", "Ocean", "Beach and Coast", "Underwater", "Early Land", "Early Water", "Snow Land", "Snow Water", "Mountain Land", "Mountain Water", "Fairy Cave", "Rainy Land", "Rainy Water", "Bug Forest", "Woodland", "Damp Grassland", "Coastal Land", "Coastal Surf", "Coastal Fishing")
 BIOME_ENUM = {biome: "FORK_BIOME_" + biome.upper().replace(" ", "_").replace("AND", "") for biome in BIOMES}
 BIOME_ENUM["Woodland"] = "FORK_BIOME_WOODLAND"
 BIOME_ENUM["Damp Grassland"] = "FORK_BIOME_DAMP_GRASSLAND"
+BIOME_ENUM["Coastal Land"] = "FORK_BIOME_COASTAL_LAND"
 BIOME_ENUM["Rainy Land"] = "FORK_BIOME_RAINY_LAND"
 BIOME_ENUM["Mountain Land"] = "FORK_BIOME_MOUNTAIN_LAND"
 BIOME_ENUM["Snow Land"] = "FORK_BIOME_SNOW_LAND"
@@ -181,6 +182,12 @@ def kanto_water_range(name: str) -> tuple[int, int]:
 
 
 def kanto_biome(name: str, method: str) -> str:
+    if name == "MAP_VERMILION_CITY":
+        if method == "water_mons":
+            return "Coastal Surf"
+        if method == "fishing_mons":
+            return "Coastal Fishing"
+        return "Coastal Land"
     if method == "land_mons":
         if name == "MAP_ROUTE5":
             return "Damp Grassland"

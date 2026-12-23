@@ -661,7 +661,8 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
     enum TimeOfDay timeOfDay;
     struct Roamer *roamer;
 
-    if (sWildEncountersDisabled == TRUE)
+    // Pallet Town has encounter grass that can be reached before choosing a starter.
+    if (sWildEncountersDisabled == TRUE || (IS_FRLG && !FlagGet(FLAG_SYS_POKEMON_GET)))
         return FALSE;
 
     headerId = GetCurrentMapWildMonHeaderId();

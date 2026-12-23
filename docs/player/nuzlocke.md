@@ -11,6 +11,8 @@ Both modes lock battle style to **Set**.
 ## Catch rule
 
 Every startup mode enables Catch Limit: each named area provides one normal wild encounter.
+All Kanto towns and cities, including Pallet Town and Indigo Plateau, have
+wild encounter grass. Grass, Surf and fishing use the same allowance in each area.
 The first eligible encounter is the encounter for that area. The existing
 evolutionary-family duplicate clause applies, and shiny Pokémon are exempt.
 The entire Safari Zone instead shares one strict limit: only its first wild

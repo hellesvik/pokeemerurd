@@ -176,6 +176,8 @@ def kanto_water_range(name: str) -> tuple[int, int]:
 
 
 def kanto_biome(name: str, method: str) -> str:
+    if name in ("MAP_PEWTER_CITY", "MAP_ROUTE3", "MAP_ROUTE4"):
+        return "Mountain"
     if name in EARLY_RANGES:
         return "Early Water" if method in ("water_mons", "fishing_mons") else "Early Land"
     if method in ("water_mons", "fishing_mons"):

@@ -26,10 +26,19 @@ The shared catalog contains these pools. Some have no Kanto assignments.
 - Early Water
 
 Early Land and Early Water share shoreline species and include Pokémon up to 290 BST.
-Route 1 uses Early Land and Pallet Town and Viridian City use Early Water at 150–250 BST.
+Pallet Town, Viridian City and Route 1 use Early Land at 150–250 BST.
+Pallet Town and Viridian City also use Early Water at 150–250 BST.
 Routes 2 and 22 and Viridian Forest use Early Land at 170–290 BST. Route 22 also uses
 Early Water at the same range. Surf draws from the full curated Early Water pool.
 Fishing accepts Water types and Azurill there so six species qualify even through Gen 3.
+
+Pewter City and Routes 3 and 4 use Mountain for all encounter methods, including
+Surf and fishing on Route 4.
+
+All eleven Kanto towns, cities and Indigo Plateau contain wild encounter grass.
+The land tables use each location's existing biome and BST range with wild
+Pokémon levels appropriate to that part of the story. The grass and water
+encounters in the same town share one catch allowance.
 
 ### Form rules
 

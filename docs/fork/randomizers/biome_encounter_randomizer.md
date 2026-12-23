@@ -12,6 +12,7 @@ The shared catalog contains these pools. Some have no Kanto assignments.
 - City
 - Grassland
 - Forest
+- Bug Forest
 - Cave
 - Fairy Cave
 - Mountain (legacy maps only)
@@ -29,21 +30,18 @@ The shared catalog contains these pools. Some have no Kanto assignments.
 - Early Water
 - Snow Land
 - Snow Water
+- Rainy Land
+- Rainy Water
 
-Cerulean City and Routes 24 and 25 use Snow Land in grass and Snow Water for
-Surf and fishing. Land encounters have 220–320 BST in Cerulean and on Route 24,
-and 230–330 BST on Route 25. Water encounters have 150–400 BST throughout.
-The pools overlap for shoreline species such as Spheal and Piplup. The existing
-Snow/ice pool remains separate.
-
-These three outdoor maps use `WEATHER_SNOW`. Gen 9 Snow raises Ice types'
-Defense by 50% and deals no end-of-turn damage. Cerulean Gym stays indoors
-with its existing weather.
+Viridian Forest uses Bug Forest at 170–290 BST. With all nine generations
+enabled, 20 of the 26 eligible Pokémon are Bug types. Pichu, Pidgey,
+Hoothoot, Seedot, Budew and Morelull provide the remaining variety.
+The usual three randomized slots have no fixed type quota.
 
 Early Land and Early Water share shoreline species and include Pokémon up to 290 BST.
 Pallet Town, Viridian City and Route 1 use Early Land at 150–250 BST.
 Pallet Town and Viridian City also use Early Water at 150–250 BST.
-Routes 2 and 22 and Viridian Forest use Early Land at 170–290 BST. Route 22 also uses
+Routes 2 and 22 use Early Land at 170–290 BST. Route 22 also uses
 Early Water at the same range. Surf draws from the full curated Early Water pool.
 Fishing accepts Water types and Azurill there so six species qualify even through Gen 3.
 
@@ -130,3 +128,30 @@ Chingling, Cottonee, Foongus, Gothita, Hatenna, Impidimp, Litwick, Milcery,
 Morelull, Munna, Noibat, Roggenrola and Tinkatink.
 
 Clefairy belongs to Fairy Cave but exceeds Mt. Moon's limit at 323 BST.
+
+## Rainy encounters around Cerulean
+
+Cerulean City and Routes 5, 24 and 25 use Rainy Land in grass and standard
+rain (`WEATHER_RAIN`) outdoors. Cerulean City and Routes 24 and 25 also use
+Rainy Water for Surf and fishing. Cerulean Gym retains its indoor weather.
+
+Rainy Land has 70 entries for wet grasslands, including fungi, amphibians and
+Electric types. Rainy Water has 49 entries for rivers and ponds. The pools
+share 38 entries, including Lotad, Surskit and Buizel. See the Rainy Land and
+Rainy Water rows in the [species catalog](../reference/biome_species_catalog.csv)
+for the full lists.
+
+These counts show eligible species with all nine generations enabled, using
+the current BST bands before randomized slot selection. Electrike and Wattrel
+are the only Electric types within all four grass ranges. Manectric and
+Kilowattrel remain in the pool above the current caps.
+
+| Location | Grass BST | Rainy Land | Rainy Water Surf | Rainy Water fishing |
+|---|---:|---:|---:|---:|
+| Cerulean City | 220–320 | 26 | 24 | 23 |
+| Route 24 | 220–320 | 26 | 24 | 23 |
+| Route 25 | 230–330 | 27 | 24 | 23 |
+| Route 5 | 240–340 | 28 | — | — |
+
+Water encounters use 150–400 BST. Wattrel qualifies for Surf through its
+Flying type. Fishing requires a Water type. Route 5 has only grass encounters.

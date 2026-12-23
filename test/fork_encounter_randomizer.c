@@ -32,6 +32,9 @@ enum ForkEncounterBiomeForTest
     FORK_BIOME_MOUNTAIN_LAND,
     FORK_BIOME_MOUNTAIN_WATER,
     FORK_BIOME_FAIRY_CAVE,
+    FORK_BIOME_RAINY_LAND,
+    FORK_BIOME_RAINY_WATER,
+    FORK_BIOME_BUG_FOREST,
 };
 
 struct ForkEncounterAssignment
@@ -108,6 +111,97 @@ TEST("Mt. Moon uses Fairy Cave on every floor with a varied encounter pool")
             EXPECT_EQ(eligible, 14);
         if (generation == GEN_9)
             EXPECT_EQ(eligible, 28);
+    }
+}
+
+TEST("Rainy biomes have enough eligible species across generations")
+{
+    EXPECT_EQ(ARRAY_COUNT(sForkBiomePool_RAINY_LAND), 70);
+    EXPECT_EQ(ARRAY_COUNT(sForkBiomePool_RAINY_WATER), 49);
+
+    for (u8 generation = GEN_3; generation <= GEN_9; generation++)
+    {
+        u32 land[3] = {0};
+        u32 surf = 0, fishing = 0;
+        ForkConfigureGameplayOptions(FALSE, FALSE, FORK_FAINT_RULE_WHITEOUT,
+            FALSE, FALSE, FALSE, FALSE, FALSE, TRUE, FALSE, generation, TRUE, FALSE);
+        u16 maxDex = GetForkMaxNationalDex();
+
+        for (u32 i = 0; i < ARRAY_COUNT(sForkBiomePool_RAINY_LAND); i++)
+        {
+            enum Species species = sForkBiomePool_RAINY_LAND[i];
+            u16 bst = GetSpeciesBst(species);
+            if (!ForkRandomizerCatalog_IsWithinGeneration(species, generation, maxDex))
+                continue;
+            if (gSpeciesInfo[species].types[0] == TYPE_ELECTRIC || gSpeciesInfo[species].types[1] == TYPE_ELECTRIC)
+                EXPECT(species == SPECIES_ELECTRIKE || species == SPECIES_MANECTRIC
+                    || species == SPECIES_WATTREL || species == SPECIES_KILOWATTREL);
+            // Cerulean and Route 24, Route 25, Route 5.
+            for (u32 j = 0; j < ARRAY_COUNT(land); j++)
+                if (bst >= 220 + 10 * j && bst <= 320 + 10 * j)
+                    land[j]++;
+        }
+        for (u32 i = 0; i < ARRAY_COUNT(sForkBiomePool_RAINY_WATER); i++)
+        {
+            enum Species species = sForkBiomePool_RAINY_WATER[i];
+            u16 bst = GetSpeciesBst(species);
+            if (bst < 150 || bst > 400 || !ForkRandomizerCatalog_IsWithinGeneration(species, generation, maxDex))
+                continue;
+            bool8 water = gSpeciesInfo[species].types[0] == TYPE_WATER || gSpeciesInfo[species].types[1] == TYPE_WATER;
+            bool8 flying = gSpeciesInfo[species].types[0] == TYPE_FLYING || gSpeciesInfo[species].types[1] == TYPE_FLYING;
+            surf += water || flying;
+            fishing += water;
+        }
+        for (u32 j = 0; j < ARRAY_COUNT(land); j++)
+            EXPECT_GE(land[j], 11);
+        EXPECT_GE(surf, 15);
+        EXPECT_GE(fishing, 15);
+        if (generation == GEN_9)
+        {
+            EXPECT_EQ(land[0], 26);
+            EXPECT_EQ(land[1], 27);
+            EXPECT_EQ(land[2], 28);
+            EXPECT_EQ(surf, 24);
+            EXPECT_EQ(fishing, 23);
+        }
+    }
+}
+
+TEST("Viridian Forest keeps a Bug-heavy pool in every generation")
+{
+    u32 matches = 0;
+    for (u32 i = 0; i < ARRAY_COUNT(sForkEncounterAssignments); i++)
+    {
+        const struct ForkEncounterAssignment *entry = &sForkEncounterAssignments[i];
+        if (entry->mapGroup != MAP_GROUP(MAP_VIRIDIAN_FOREST) || entry->mapNum != MAP_NUM(MAP_VIRIDIAN_FOREST))
+            continue;
+        EXPECT_EQ(entry->biome, FORK_BIOME_BUG_FOREST);
+        EXPECT_EQ(entry->minBst, 170);
+        EXPECT_EQ(entry->maxBst, 290);
+        matches++;
+    }
+    EXPECT_EQ(matches, 1);
+
+    for (u8 generation = GEN_3; generation <= GEN_9; generation++)
+    {
+        u32 bugs = 0, total = 0;
+        ForkConfigureGameplayOptions(FALSE, FALSE, FORK_FAINT_RULE_WHITEOUT,
+            FALSE, FALSE, FALSE, FALSE, FALSE, TRUE, FALSE, generation, TRUE, FALSE);
+        u16 maxDex = GetForkMaxNationalDex();
+        for (u32 i = 0; i < ARRAY_COUNT(sForkBiomePool_BUG_FOREST); i++)
+        {
+            enum Species species = sForkBiomePool_BUG_FOREST[i];
+            if (!ForkRandomizerCatalog_IsWithinGeneration(species, generation, maxDex))
+                continue;
+            EXPECT_GE(GetSpeciesBst(species), 170);
+            EXPECT_LE(GetSpeciesBst(species), 290);
+            total++;
+            if (gSpeciesInfo[species].types[0] == TYPE_BUG || gSpeciesInfo[species].types[1] == TYPE_BUG)
+                bugs++;
+        }
+        EXPECT_GE(total, 16);
+        EXPECT_GE(bugs * 10, total * 7);
+        EXPECT_LT(bugs, total);
     }
 }
 

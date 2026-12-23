@@ -59,6 +59,8 @@ BIOME_ORDER = (
     "Underwater",
     "Early Land",
     "Early Water",
+    "Snow Land",
+    "Snow Water",
 )
 
 # Curated habitats for eligible species with a BST of 290 or less, using
@@ -92,6 +94,27 @@ EARLY_WATER_SPECIES = frozenset(
 # Unlike the broad type-derived biomes, Underwater is intentionally curated.
 # It combines aquatic species with ice-cavern, dragon, fossil, ruin, abyssal,
 # and freshwater species to make Dive encounters feel like a distinct biome.
+SNOW_LAND_SPECIES = frozenset(
+    """
+    ABOMASNOW AMAURA ARCTIBAX ARCTOZOLT AURORUS AVALUGG BAXCALIBUR BEARTIC
+    BERGMITE CETITAN CETODDLE CRABOMINABLE CRYOGONAL CUBCHOO DELIBIRD DEWGONG
+    EISCUE_ICE FRIGIBAX FROSLASS FROSMOTH GLACEON GLALIE JYNX MAMOSWINE MR_RIME
+    PILOSWINE SEALEO SMOOCHUM SNEASEL SNOM SNORUNT SNOVER SPHEAL SWINUB VANILLISH
+    VANILLITE VANILLUXE WALREIN WEAVILE
+    SEEL PIPLUP PRINPLUP EMPOLEON TEDDIURSA URSARING URSALUNA STANTLER WYRDEER
+    DEERLING_WINTER POOCHYENA MIGHTYENA HOOTHOOT NOCTOWL BUNNELBY DIGGERSBY
+    WOOLOO DUBWOOL NICKIT THIEVUL
+    """.split()
+)
+
+SNOW_WATER_SPECIES = frozenset(
+    """
+    SEEL DEWGONG SHELLDER CLOYSTER LAPRAS SPHEAL SEALEO WALREIN ARCTOVISH
+    PIPLUP PRINPLUP EMPOLEON REMORAID OCTILLERY CHINCHOU LANTURN MAGIKARP
+    GYARADOS FEEBAS MILOTIC WINGULL PELIPPER DUCKLETT SWANNA
+    """.split()
+)
+
 UNDERWATER_SPECIES = frozenset(
     """
     MAGIKARP GYARADOS HORSEA SEADRA KINGDRA TENTACOOL TENTACRUEL SHELLDER
@@ -265,6 +288,10 @@ def species_biomes(species: Species) -> tuple[str, ...]:
         biomes.add("Early Land")
     if species.constant in EARLY_WATER_SPECIES:
         biomes.add("Early Water")
+    if species.constant in SNOW_LAND_SPECIES:
+        biomes.add("Snow Land")
+    if species.constant in SNOW_WATER_SPECIES:
+        biomes.add("Snow Water")
     return tuple(biome for biome in BIOME_ORDER if biome in biomes)
 
 

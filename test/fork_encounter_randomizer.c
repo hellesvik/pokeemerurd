@@ -26,6 +26,8 @@ enum ForkEncounterBiomeForTest
     FORK_BIOME_UNDERWATER,
     FORK_BIOME_EARLY_LAND,
     FORK_BIOME_EARLY_WATER,
+    FORK_BIOME_SNOW_LAND,
+    FORK_BIOME_SNOW_WATER,
 };
 
 struct ForkEncounterAssignment

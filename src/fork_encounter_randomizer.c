@@ -26,6 +26,8 @@ enum ForkEncounterBiome
     FORK_BIOME_UNDERWATER,
     FORK_BIOME_EARLY_LAND,
     FORK_BIOME_EARLY_WATER,
+    FORK_BIOME_SNOW_LAND,
+    FORK_BIOME_SNOW_WATER,
 };
 
 struct ForkEncounterAssignment
@@ -101,6 +103,8 @@ static const enum Species *GetBiomePool(u8 biome, u16 *count)
     case FORK_BIOME_UNDERWATER: *count = ARRAY_COUNT(sForkBiomePool_UNDERWATER); return sForkBiomePool_UNDERWATER;
     case FORK_BIOME_EARLY_LAND: *count = ARRAY_COUNT(sForkBiomePool_EARLY_LAND); return sForkBiomePool_EARLY_LAND;
     case FORK_BIOME_EARLY_WATER: *count = ARRAY_COUNT(sForkBiomePool_EARLY_WATER); return sForkBiomePool_EARLY_WATER;
+    case FORK_BIOME_SNOW_LAND: *count = ARRAY_COUNT(sForkBiomePool_SNOW_LAND); return sForkBiomePool_SNOW_LAND;
+    case FORK_BIOME_SNOW_WATER: *count = ARRAY_COUNT(sForkBiomePool_SNOW_WATER); return sForkBiomePool_SNOW_WATER;
     default: *count = ARRAY_COUNT(sForkBiomePool_BEACH__COAST); return sForkBiomePool_BEACH__COAST;
     }
 }

@@ -24,6 +24,18 @@ The shared catalog contains these pools. Some have no Kanto assignments.
 - Underwater
 - Early Land
 - Early Water
+- Snow Land
+- Snow Water
+
+Cerulean City and Routes 24 and 25 use Snow Land in grass and Snow Water for
+Surf and fishing. Land encounters have 220–320 BST in Cerulean and on Route 24,
+and 230–330 BST on Route 25. Water encounters have 150–400 BST throughout.
+The pools overlap for shoreline species such as Spheal and Piplup. The existing
+Snow/ice pool remains separate.
+
+These three outdoor maps use `WEATHER_SNOW`. Gen 9 Snow raises Ice types'
+Defense by 50% and deals no end-of-turn damage. Cerulean Gym stays indoors
+with its existing weather.
 
 Early Land and Early Water share shoreline species and include Pokémon up to 290 BST.
 Pallet Town, Viridian City and Route 1 use Early Land at 150–250 BST.

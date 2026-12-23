@@ -15,8 +15,9 @@ ENCOUNTERS = ROOT / "src/data/wild_encounters.json"
 OUTPUT = ROOT / "src/data/fork_biome_encounter_data.h"
 ASSIGNMENTS_CSV = ROOT / "docs/fork/reference/biome_encounter_assignments.csv"
 
-BIOMES = ("City", "Grassland", "Forest", "Mountain", "Cave", "Desert", "Volcanic", "Snow and Ice", "Marsh and Swamp", "Freshwater", "Ocean", "Beach and Coast", "Underwater", "Early Land", "Early Water")
+BIOMES = ("City", "Grassland", "Forest", "Mountain", "Cave", "Desert", "Volcanic", "Snow and Ice", "Marsh and Swamp", "Freshwater", "Ocean", "Beach and Coast", "Underwater", "Early Land", "Early Water", "Snow Land", "Snow Water")
 BIOME_ENUM = {biome: "FORK_BIOME_" + biome.upper().replace(" ", "_").replace("AND", "") for biome in BIOMES}
+BIOME_ENUM["Snow Land"] = "FORK_BIOME_SNOW_LAND"
 BIOME_ENUM["Early Land"] = "FORK_BIOME_EARLY_LAND"
 METHODS = {
     "land_mons": ("WILD_AREA_LAND", "FORK_LAND_RANDOMIZED_SLOT_COUNT"),
@@ -176,6 +177,8 @@ def kanto_water_range(name: str) -> tuple[int, int]:
 
 
 def kanto_biome(name: str, method: str) -> str:
+    if name in ("MAP_CERULEAN_CITY", "MAP_ROUTE24", "MAP_ROUTE25"):
+        return "Snow Water" if method in ("water_mons", "fishing_mons") else "Snow Land"
     if name in ("MAP_PEWTER_CITY", "MAP_ROUTE3", "MAP_ROUTE4"):
         return "Mountain"
     if name in EARLY_RANGES:

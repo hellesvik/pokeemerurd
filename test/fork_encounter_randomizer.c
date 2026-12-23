@@ -6,6 +6,7 @@
 #include "wild_encounter.h"
 #include "fork_encounter_randomizer.h"
 #include "fork_run.h"
+#include "fork_randomizer_catalog.h"
 #include "constants/map_groups.h"
 #include "constants/event_objects.h"
 
@@ -28,6 +29,9 @@ enum ForkEncounterBiomeForTest
     FORK_BIOME_EARLY_WATER,
     FORK_BIOME_SNOW_LAND,
     FORK_BIOME_SNOW_WATER,
+    FORK_BIOME_MOUNTAIN_LAND,
+    FORK_BIOME_MOUNTAIN_WATER,
+    FORK_BIOME_FAIRY_CAVE,
 };
 
 struct ForkEncounterAssignment
@@ -62,6 +66,48 @@ TEST("Early biome species have at most 290 BST")
     {
         EXPECT_NE(sForkBiomePool_EARLY_WATER[i], SPECIES_WISHIWASHI_SOLO);
         EXPECT_LE(GetSpeciesBst(sForkBiomePool_EARLY_WATER[i]), 290);
+    }
+}
+
+TEST("Mt. Moon uses Fairy Cave on every floor with a varied encounter pool")
+{
+    static const u16 floors[] = {MAP_MT_MOON_1F, MAP_MT_MOON_B1F, MAP_MT_MOON_B2F};
+
+    for (u32 floor = 0; floor < ARRAY_COUNT(floors); floor++)
+    {
+        u32 matches = 0;
+        for (u32 i = 0; i < ARRAY_COUNT(sForkEncounterAssignments); i++)
+        {
+            const struct ForkEncounterAssignment *entry = &sForkEncounterAssignments[i];
+            if (entry->mapGroup != MAP_GROUP(floors[floor]) || entry->mapNum != MAP_NUM(floors[floor])
+             || entry->area != WILD_AREA_LAND)
+                continue;
+            EXPECT_EQ(entry->biome, FORK_BIOME_FAIRY_CAVE);
+            EXPECT_EQ(entry->minBst, 200);
+            EXPECT_EQ(entry->maxBst, 300);
+            EXPECT_EQ(entry->slots, 3);
+            matches++;
+        }
+        EXPECT_EQ(matches, 1);
+    }
+
+    for (u8 generation = GEN_3; generation <= GEN_9; generation++)
+    {
+        u32 eligible = 0;
+        ForkConfigureGameplayOptions(FALSE, FALSE, FORK_FAINT_RULE_WHITEOUT,
+            FALSE, FALSE, FALSE, FALSE, FALSE, TRUE, FALSE, generation, TRUE, FALSE);
+        for (u32 i = 0; i < ARRAY_COUNT(sForkBiomePool_FAIRY_CAVE); i++)
+        {
+            enum Species species = sForkBiomePool_FAIRY_CAVE[i];
+            u16 bst = GetSpeciesBst(species);
+            if (bst >= 200 && bst <= 300 && ForkRandomizerCatalog_IsWithinGeneration(species, generation, GetForkMaxNationalDex()))
+                eligible++;
+        }
+        EXPECT_GE(eligible, 14);
+        if (generation == GEN_3)
+            EXPECT_EQ(eligible, 14);
+        if (generation == GEN_9)
+            EXPECT_EQ(eligible, 28);
     }
 }
 

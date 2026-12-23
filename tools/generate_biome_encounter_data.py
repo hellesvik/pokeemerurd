@@ -15,8 +15,9 @@ ENCOUNTERS = ROOT / "src/data/wild_encounters.json"
 OUTPUT = ROOT / "src/data/fork_biome_encounter_data.h"
 ASSIGNMENTS_CSV = ROOT / "docs/fork/reference/biome_encounter_assignments.csv"
 
-BIOMES = ("City", "Grassland", "Forest", "Mountain", "Cave", "Desert", "Volcanic", "Snow and Ice", "Marsh and Swamp", "Freshwater", "Ocean", "Beach and Coast", "Underwater", "Early Land", "Early Water", "Snow Land", "Snow Water")
+BIOMES = ("City", "Grassland", "Forest", "Mountain", "Cave", "Desert", "Volcanic", "Snow and Ice", "Marsh and Swamp", "Freshwater", "Ocean", "Beach and Coast", "Underwater", "Early Land", "Early Water", "Snow Land", "Snow Water", "Mountain Land", "Mountain Water", "Fairy Cave")
 BIOME_ENUM = {biome: "FORK_BIOME_" + biome.upper().replace(" ", "_").replace("AND", "") for biome in BIOMES}
+BIOME_ENUM["Mountain Land"] = "FORK_BIOME_MOUNTAIN_LAND"
 BIOME_ENUM["Snow Land"] = "FORK_BIOME_SNOW_LAND"
 BIOME_ENUM["Early Land"] = "FORK_BIOME_EARLY_LAND"
 METHODS = {
@@ -180,7 +181,7 @@ def kanto_biome(name: str, method: str) -> str:
     if name in ("MAP_CERULEAN_CITY", "MAP_ROUTE24", "MAP_ROUTE25"):
         return "Snow Water" if method in ("water_mons", "fishing_mons") else "Snow Land"
     if name in ("MAP_PEWTER_CITY", "MAP_ROUTE3", "MAP_ROUTE4"):
-        return "Mountain"
+        return "Mountain Water" if method in ("water_mons", "fishing_mons") else "Mountain Land"
     if name in EARLY_RANGES:
         return "Early Water" if method in ("water_mons", "fishing_mons") else "Early Land"
     if method in ("water_mons", "fishing_mons"):
@@ -193,7 +194,9 @@ def kanto_biome(name: str, method: str) -> str:
         return "Marsh and Swamp"
     if "FOREST" in name:
         return "Forest"
-    if any(x in name for x in ("CAVE", "TUNNEL", "CHAMBER", "MT_MOON", "VICTORY_ROAD")):
+    if name in ("MAP_MT_MOON_1F", "MAP_MT_MOON_B1F", "MAP_MT_MOON_B2F"):
+        return "Fairy Cave"
+    if any(x in name for x in ("CAVE", "TUNNEL", "CHAMBER", "VICTORY_ROAD")):
         return "Cave"
     if any(x in name for x in ("CITY", "TOWN", "MANSION", "TOWER", "POWER_PLANT")):
         return "City"

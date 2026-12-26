@@ -341,6 +341,8 @@ static bool32 NONNULL BagPocket_AddItem(struct BagPocket *pocket, enum Item item
 
 bool32 AddBagItem(enum Item itemId, u16 count)
 {
+    if (itemId == ITEM_GOOD_ROD || itemId == ITEM_SUPER_ROD)
+        itemId = ITEM_ROD;
     itemId = SanitizeBagItemId(itemId);
     if (itemId == ITEM_NONE)
         return FALSE;

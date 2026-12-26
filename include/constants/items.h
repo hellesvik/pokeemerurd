@@ -849,7 +849,8 @@ enum __attribute__((packed)) Item
     ITEM_BICYCLE = 706,
     ITEM_MACH_BIKE = 707,
     ITEM_ACRO_BIKE = 708,
-    ITEM_OLD_ROD = 709,
+    ITEM_ROD = 709,
+    ITEM_OLD_ROD = ITEM_ROD, // Legacy source alias
     ITEM_GOOD_ROD = 710,
     ITEM_SUPER_ROD = 711,
     ITEM_DOWSING_MACHINE = 712,

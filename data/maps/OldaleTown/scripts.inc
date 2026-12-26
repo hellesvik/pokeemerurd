@@ -71,7 +71,7 @@ OldaleTown_EventScript_GoToMartEast::
 
 OldaleTown_EventScript_ExplainPokemonMart::
 	msgbox OldaleTown_Text_ThisIsAPokemonMart, MSGBOX_DEFAULT
-	giveitem ITEM_OLD_ROD
+	giveitem ITEM_ROD
 	goto_if_eq VAR_RESULT, FALSE, OldaleTown_EventScript_BagIsFull
 	msgbox OldaleTown_Text_OldRodExplanation, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_OLD_ROD
@@ -357,7 +357,7 @@ OldaleTown_Text_ThisIsAPokemonMart:
 	.string "a promotional item.$"
 
 OldaleTown_Text_OldRodExplanation:
-	.string "An OLD ROD lets you fish for POKéMON\n"
+	.string "A ROD lets you fish for POKéMON\n"
 	.string "in any body of water.\p"
 	.string "Face the water, then use it from your\n"
 	.string "KEY ITEMS POCKET.$"

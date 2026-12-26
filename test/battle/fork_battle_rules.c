@@ -1,6 +1,8 @@
 #include "global.h"
 #include "battle_setup.h"
 #include "caps.h"
+#include "field_weather.h"
+#include "constants/weather.h"
 #include "event_data.h"
 #include "fork_run.h"
 #include "test/battle.h"
@@ -238,5 +240,39 @@ WILD_BATTLE_TEST("Fork battle rules: a shiny remains catchable in a spent area")
     } THEN {
         EXPECT_EQ(ForkCanCatchCurrentEncounter(), TRUE);
         EXPECT_EQ(ForkIsAreaEncounterSpent(MAPSEC_ROUTE_101), TRUE);
+    }
+}
+
+SINGLE_BATTLE_TEST("Smog starts Misty Terrain and protects grounded Pokemon from Toxic")
+{
+    GIVEN {
+        ConfigureBattleRules(FORK_FAINT_RULE_OFF, FALSE, TRUE);
+        gWeatherPtr->currWeather = WEATHER_FOG_HORIZONTAL;
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_CLAYDOL) { Ability(ABILITY_LEVITATE); }
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_TOXIC); MOVE(player, MOVE_TOXIC); }
+    } THEN {
+        EXPECT(gFieldStatuses & STATUS_FIELD_MISTY_TERRAIN);
+        EXPECT_EQ(gBattleMons[B_POSITION_OPPONENT_LEFT].ability, ABILITY_LEVITATE);
+        EXPECT_EQ(gBattleMons[B_POSITION_PLAYER_LEFT].status1, 0);
+        EXPECT(gBattleMons[B_POSITION_OPPONENT_LEFT].status1 & STATUS1_TOXIC_POISON);
+    }
+}
+
+SINGLE_BATTLE_TEST("Snow on the field starts Gen 9 snow without hail damage")
+{
+    GIVEN {
+        ConfigureBattleRules(FORK_FAINT_RULE_OFF, FALSE, TRUE);
+        gWeatherPtr->currWeather = WEATHER_SNOW;
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_GLALIE);
+    } WHEN {
+        TURN { MOVE(player, MOVE_SPLASH); MOVE(opponent, MOVE_SPLASH); }
+    } THEN {
+        gWeatherPtr->currWeather = WEATHER_SUNNY;
+        EXPECT(gBattleWeather & B_WEATHER_SNOW);
+        EXPECT_EQ(player->hp, player->maxHP);
+        EXPECT_EQ(opponent->hp, opponent->maxHP);
     }
 }

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "test/battle.h"
+#include "fork_run.h"
 
 SINGLE_BATTLE_TEST("Snow Cloak prevents damage from hail")
 {
@@ -32,6 +33,8 @@ SINGLE_BATTLE_TEST("Snow Cloak doesn't increase evasion if Cloud Nine/Air Lock i
 {
     PASSES_RANDOMLY(10, 10, RNG_ACCURACY);
     GIVEN {
+        ForkConfigureGameplayOptions(FALSE, FALSE, FORK_FAINT_RULE_OFF, TRUE, FALSE, FALSE,
+                                     TRUE, FALSE, FALSE, FALSE, GEN_9, TRUE, FALSE);
         PLAYER(SPECIES_GLACEON) { Ability(ABILITY_SNOW_CLOAK); }
         OPPONENT(SPECIES_GOLDUCK) { Ability(ABILITY_CLOUD_NINE); }
     } WHEN {

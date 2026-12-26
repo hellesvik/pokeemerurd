@@ -1,4 +1,11 @@
 #include "global.h"
+#include "random.h"
+#include "field_weather.h"
+#include "fieldmap.h"
+#include "metatile_behavior.h"
+#include "constants/metatile_behaviors.h"
+#include "constants/region_map_sections.h"
+#include "constants/weather.h"
 #include "event_data.h"
 #include "pokemon.h"
 #include "script_pokemon_util.h"
@@ -16,7 +23,8 @@ enum ForkEncounterBiomeForTest
     FORK_BIOME_GRASSL,
     FORK_BIOME_FOREST,
     FORK_BIOME_MOUNTAIN,
-    FORK_BIOME_CAVE,
+    FORK_BIOME_CAVE_LAND,
+    FORK_BIOME_CAVE_WATER,
     FORK_BIOME_DESERT,
     FORK_BIOME_VOLCANIC,
     FORK_BIOME_SNOW__ICE,
@@ -34,12 +42,33 @@ enum ForkEncounterBiomeForTest
     FORK_BIOME_FAIRY_CAVE,
     FORK_BIOME_RAINY_LAND,
     FORK_BIOME_RAINY_WATER,
+    FORK_BIOME_THUNDERSTORM_LAND,
+    FORK_BIOME_THUNDERSTORM_WATER,
+    FORK_BIOME_TWILIGHT_TOWN,
+    FORK_BIOME_HAUNTED_TOWER,
+    FORK_BIOME_SUN_COAST_LAND,
+    FORK_BIOME_SUN_COAST_SURF,
+    FORK_BIOME_SUN_COAST_FISHING,
+    FORK_BIOME_SMOG_LAND,
+    FORK_BIOME_SMOG_WATER,
     FORK_BIOME_BUG_FOREST,
     FORK_BIOME_WOODLAND,
     FORK_BIOME_DAMP_GRASSLAND,
     FORK_BIOME_COASTAL_LAND,
     FORK_BIOME_COASTAL_SURF,
     FORK_BIOME_COASTAL_FISHING,
+    FORK_BIOME_UNDERGROUND_PATH,
+    FORK_BIOME_SAVANNA_LAND,
+    FORK_BIOME_SAVANNA_WATER,
+    FORK_BIOME_OCEAN_SURF,
+    FORK_BIOME_OCEAN_FISHING,
+    FORK_BIOME_ICY_CAVE_LAND,
+    FORK_BIOME_ICY_CAVE_WATER,
+    FORK_BIOME_HAUNTED_HOUSE,
+    FORK_BIOME_SAND_BEACH,
+    FORK_BIOME_WARRIORS_PASS_LAND,
+    FORK_BIOME_WARRIORS_PASS_WATER,
+    FORK_BIOME_ANCIENT_DRAGON_CAVERN,
 };
 
 struct ForkEncounterAssignment
@@ -74,6 +103,60 @@ TEST("Early biome species have at most 290 BST")
     {
         EXPECT_NE(sForkBiomePool_EARLY_WATER[i], SPECIES_WISHIWASHI_SOLO);
         EXPECT_LE(GetSpeciesBst(sForkBiomePool_EARLY_WATER[i]), 290);
+    }
+}
+
+TEST("League approach pools favor fighters on the pass and dragons in the cavern")
+{
+    static const struct {
+        const enum Species *pool;
+        u16 size, minBst, eligible, fighting, dragon, steel;
+    } cases[] = {
+        {sForkBiomePool_WARRIORS_PASS_LAND, ARRAY_COUNT(sForkBiomePool_WARRIORS_PASS_LAND), 465, 98, 31, 2, 8},
+        {sForkBiomePool_WARRIORS_PASS_WATER, ARRAY_COUNT(sForkBiomePool_WARRIORS_PASS_WATER), 465, 38, 6, 1, 1},
+        {sForkBiomePool_ANCIENT_DRAGON_CAVERN, ARRAY_COUNT(sForkBiomePool_ANCIENT_DRAGON_CAVERN), 480, 73, 1, 10, 19},
+    };
+
+    for (u32 i = 0; i < ARRAY_COUNT(cases); i++)
+    {
+        u32 total = 0, fighting = 0, dragon = 0, steel = 0;
+        for (u32 j = 0; j < cases[i].size; j++)
+        {
+            enum Species species = cases[i].pool[j];
+            u16 bst = GetSpeciesBst(species);
+            if (bst < cases[i].minBst || bst > 560)
+                continue;
+            EXPECT(ForkRandomizerCatalog_IsWithinGeneration(species, GEN_9, NATIONAL_DEX_PECHARUNT));
+            enum Type first = gSpeciesInfo[species].types[0];
+            enum Type second = gSpeciesInfo[species].types[1];
+            total++;
+            fighting += first == TYPE_FIGHTING || second == TYPE_FIGHTING;
+            dragon += first == TYPE_DRAGON || second == TYPE_DRAGON;
+            steel += first == TYPE_STEEL || second == TYPE_STEEL;
+        }
+        EXPECT_EQ(total, cases[i].eligible);
+        EXPECT_EQ(fighting, cases[i].fighting);
+        EXPECT_EQ(dragon, cases[i].dragon);
+        EXPECT_EQ(steel, cases[i].steel);
+    }
+    EXPECT(!ForkRandomizerCatalog_IsWithinGeneration(SPECIES_TAUROS_PALDEA_COMBAT, GEN_8, NATIONAL_DEX_ENAMORUS));
+    EXPECT(!ForkRandomizerCatalog_IsWithinGeneration(SPECIES_DECIDUEYE_HISUI, GEN_7, NATIONAL_DEX_MELMETAL));
+}
+
+TEST("Route 21 and Pallet have the same starting encounter choices")
+{
+    for (u32 water = 0; water < 2; water++)
+    {
+        const enum Species *pool = water ? sForkBiomePool_EARLY_WATER : sForkBiomePool_EARLY_LAND;
+        u32 size = water ? ARRAY_COUNT(sForkBiomePool_EARLY_WATER) : ARRAY_COUNT(sForkBiomePool_EARLY_LAND);
+        u32 count = 0;
+        for (u32 i = 0; i < size; i++)
+        {
+            u16 bst = GetSpeciesBst(pool[i]);
+            if (bst >= 150 && bst <= 250)
+                count++;
+        }
+        EXPECT_EQ(count, water ? 10 : 58);
     }
 }
 
@@ -119,6 +202,201 @@ TEST("Mt. Moon uses Fairy Cave on every floor with a varied encounter pool")
     }
 }
 
+TEST("Smog density changes across connected routes without restarting fog")
+{
+    static const struct {
+        u16 section;
+        u8 density;
+    } path[] = {
+        {MAPSEC_CELADON_CITY, 4},
+        {MAPSEC_ROUTE_12, 6},
+        {MAPSEC_ROUTE_13, 9},
+        {MAPSEC_ROUTE_12, 6},
+        {MAPSEC_ROUTE_13, 9},
+    };
+
+    gWeatherPtr->currWeather = WEATHER_FOG_HORIZONTAL;
+    gWeatherPtr->initStep = 2;
+    Weather_SetBlendCoeffs(0, 16);
+    for (u32 i = 0; i < ARRAY_COUNT(path); i++)
+    {
+        gMapHeader.regionMapSectionId = path[i].section;
+        for (u32 frame = 0; frame < 60; frame++)
+            FogHorizontal_Main();
+        EXPECT_EQ(gWeatherPtr->currBlendEVA, path[i].density);
+        EXPECT_EQ(gWeatherPtr->currBlendEVB, 16 - path[i].density);
+    }
+}
+
+TEST("Cinnabar land encounters use walkable deep sand on the south beach")
+{
+    // The default Emerald test ROM does not link Kanto map layouts.
+    static const u16 blocks[] = INCBIN_U16("data/layouts/CinnabarIsland_Frlg/map.bin");
+    static const u32 primary[] = INCBIN_U32("data/tilesets/primary/general_frlg/metatile_attributes.bin");
+    static const u32 secondary[] = INCBIN_U32("data/tilesets/secondary/cinnabar_island_frlg/metatile_attributes.bin");
+    u32 sand = 0;
+    EXPECT_EQ(ARRAY_COUNT(blocks), 24 * 20);
+    for (u32 i = 0; i < ARRAY_COUNT(blocks); i++)
+    {
+        u32 id = UNPACK_METATILE(blocks[i]);
+        EXPECT(id < ARRAY_COUNT(primary) + ARRAY_COUNT(secondary));
+        u32 attrs = id < ARRAY_COUNT(primary) ? primary[id] : secondary[id - ARRAY_COUNT(primary)];
+        u32 behavior = ExtractMetatileAttribute(attrs, METATILE_ATTRIBUTE_BEHAVIOR, TRUE);
+        if (!MetatileBehavior_IsLandWildEncounter(behavior))
+            continue;
+        EXPECT_EQ(behavior, MB_DEEP_SAND);
+        EXPECT_EQ(UNPACK_COLLISION(blocks[i]), 0);
+        EXPECT(i / 24 >= 12 && i / 24 <= 14 && i % 24 >= 8 && i % 24 <= 14);
+        sand++;
+    }
+    EXPECT_EQ(sand, 16);
+}
+
+TEST("Savanna keeps Normal types prominent and expands the reserve at 490 BST")
+{
+    static const struct {
+        u16 cap, land, normal, water, waterTypes;
+    } cases[] = {
+        {450, 97, 27, 17, 13},
+        {490, 169, 53, 34, 26},
+    };
+
+    for (u32 i = 0; i < ARRAY_COUNT(cases); i++)
+    {
+        for (u32 water = 0; water < 2; water++)
+        {
+            const enum Species *pool = water ? sForkBiomePool_SAVANNA_WATER : sForkBiomePool_SAVANNA_LAND;
+            u32 size = water ? ARRAY_COUNT(sForkBiomePool_SAVANNA_WATER) : ARRAY_COUNT(sForkBiomePool_SAVANNA_LAND);
+            enum Type type = water ? TYPE_WATER : TYPE_NORMAL;
+            u32 total = 0, matches = 0;
+            for (u32 j = 0; j < size; j++)
+            {
+                enum Species species = pool[j];
+                u16 bst = GetSpeciesBst(species);
+                if (bst < 350 || bst > cases[i].cap)
+                    continue;
+                total++;
+                if (gSpeciesInfo[species].types[0] == type || gSpeciesInfo[species].types[1] == type)
+                    matches++;
+            }
+            EXPECT_EQ(total, water ? cases[i].water : cases[i].land);
+            EXPECT_EQ(matches, water ? cases[i].waterTypes : cases[i].normal);
+        }
+    }
+}
+
+TEST("Smog pools mix Dark and Poison species with other eligible encounters")
+{
+    static const struct {
+        u16 minBst, maxBst, total, darkOrPoison;
+        bool8 water;
+    } cases[] = {
+        {300, 400, 61, 31, FALSE}, // Celadon
+        {300, 400, 21,  7, TRUE},
+        {320, 420, 58, 30, FALSE}, // Route 12
+        {320, 420, 15,  4, TRUE},
+        {330, 440, 58, 28, FALSE}, // Route 13
+        {330, 440, 12,  4, TRUE},
+    };
+
+    for (u32 i = 0; i < ARRAY_COUNT(cases); i++)
+    {
+        const enum Species *pool = cases[i].water ? sForkBiomePool_SMOG_WATER : sForkBiomePool_SMOG_LAND;
+        u32 size = cases[i].water ? ARRAY_COUNT(sForkBiomePool_SMOG_WATER) : ARRAY_COUNT(sForkBiomePool_SMOG_LAND);
+        u32 total = 0, darkOrPoison = 0;
+        for (u32 j = 0; j < size; j++)
+        {
+            enum Species species = pool[j];
+            u16 bst = GetSpeciesBst(species);
+            if (bst < cases[i].minBst || bst > cases[i].maxBst)
+                continue;
+            total++;
+            enum Type first = gSpeciesInfo[species].types[0];
+            enum Type second = gSpeciesInfo[species].types[1];
+            if (first == TYPE_DARK || first == TYPE_POISON || second == TYPE_DARK || second == TYPE_POISON)
+                darkOrPoison++;
+        }
+        EXPECT_EQ(total, cases[i].total);
+        EXPECT_EQ(darkOrPoison, cases[i].darkOrPoison);
+    }
+}
+
+TEST("Saffron City draws from the curated urban roster at 340 to 440 BST")
+{
+    u32 eligible = 0, maps = 0;
+    for (u32 i = 0; i < ARRAY_COUNT(sForkBiomePool_CITY); i++)
+    {
+        u16 bst = GetSpeciesBst(sForkBiomePool_CITY[i]);
+        if (bst >= 340 && bst <= 440)
+            eligible++;
+    }
+    EXPECT_EQ(eligible, 73);
+    for (u32 i = 0; i < ARRAY_COUNT(sForkEncounterAssignments); i++)
+    {
+        const struct ForkEncounterAssignment *entry = &sForkEncounterAssignments[i];
+        if (entry->mapGroup == MAP_GROUP(MAP_SAFFRON_CITY) && entry->mapNum == MAP_NUM(MAP_SAFFRON_CITY)
+            && entry->area == WILD_AREA_LAND)
+        {
+            EXPECT_EQ(entry->biome, FORK_BIOME_CITY);
+            EXPECT_EQ(entry->minBst, 340);
+            EXPECT_EQ(entry->maxBst, 440);
+            maps++;
+        }
+    }
+    EXPECT_EQ(maps, 1);
+}
+
+TEST("Lavender Town and Pokemon Tower mix ghosts with other encounters")
+{
+    for (u32 tower = 0; tower < 2; tower++)
+    {
+        const enum Species *pool = tower ? sForkBiomePool_HAUNTED_TOWER : sForkBiomePool_TWILIGHT_TOWN;
+        u32 size = tower ? ARRAY_COUNT(sForkBiomePool_HAUNTED_TOWER) : ARRAY_COUNT(sForkBiomePool_TWILIGHT_TOWN);
+        u32 total = 0, ghosts = 0;
+        for (u32 i = 0; i < size; i++)
+        {
+            enum Species species = pool[i];
+            u16 bst = GetSpeciesBst(species);
+            if (bst < 290 || bst > 390)
+                continue;
+            total++;
+            if (gSpeciesInfo[species].types[0] == TYPE_GHOST || gSpeciesInfo[species].types[1] == TYPE_GHOST)
+                ghosts++;
+        }
+        EXPECT_EQ(total, tower ? 27 : 30);
+        EXPECT_EQ(ghosts, tower ? 15 : 11);
+    }
+}
+
+TEST("Thunderstorm biomes retain the intended Electric share after BST filtering")
+{
+    static const struct {
+        const enum Species *pool;
+        u16 size, minBst, maxBst, total, electric;
+    } cases[] = {
+        { sForkBiomePool_THUNDERSTORM_LAND, ARRAY_COUNT(sForkBiomePool_THUNDERSTORM_LAND), 260, 360, 50, 15 },
+        { sForkBiomePool_THUNDERSTORM_LAND, ARRAY_COUNT(sForkBiomePool_THUNDERSTORM_LAND), 270, 370, 49, 16 },
+        { sForkBiomePool_THUNDERSTORM_WATER, ARRAY_COUNT(sForkBiomePool_THUNDERSTORM_WATER), 270, 370, 18, 4 },
+    };
+
+    for (u32 i = 0; i < ARRAY_COUNT(cases); i++)
+    {
+        u32 total = 0, electric = 0;
+        for (u32 j = 0; j < cases[i].size; j++)
+        {
+            enum Species species = cases[i].pool[j];
+            u16 bst = GetSpeciesBst(species);
+            if (bst < cases[i].minBst || bst > cases[i].maxBst)
+                continue;
+            total++;
+            if (gSpeciesInfo[species].types[0] == TYPE_ELECTRIC || gSpeciesInfo[species].types[1] == TYPE_ELECTRIC)
+                electric++;
+        }
+        EXPECT_EQ(total, cases[i].total);
+        EXPECT_EQ(electric, cases[i].electric);
+    }
+}
+
 TEST("Rainy biomes have enough eligible species across generations")
 {
     EXPECT_EQ(ARRAY_COUNT(sForkBiomePool_RAINY_LAND), 70);
@@ -127,7 +405,7 @@ TEST("Rainy biomes have enough eligible species across generations")
     for (u8 generation = GEN_3; generation <= GEN_9; generation++)
     {
         u32 land[2] = {0};
-        u32 waterCount = 0;
+        u32 waterCount[2] = {0};
         ForkConfigureGameplayOptions(FALSE, FALSE, FORK_FAINT_RULE_WHITEOUT,
             FALSE, FALSE, FALSE, FALSE, FALSE, TRUE, FALSE, generation, TRUE, FALSE);
         u16 maxDex = GetForkMaxNationalDex();
@@ -150,18 +428,22 @@ TEST("Rainy biomes have enough eligible species across generations")
         {
             enum Species species = sForkBiomePool_RAINY_WATER[i];
             u16 bst = GetSpeciesBst(species);
-            if (bst < 150 || bst > 400 || !ForkRandomizerCatalog_IsWithinGeneration(species, generation, maxDex))
+            if (!ForkRandomizerCatalog_IsWithinGeneration(species, generation, maxDex))
                 continue;
-            waterCount++;
+            for (u32 j = 0; j < ARRAY_COUNT(waterCount); j++)
+                if (bst >= 220 + 10 * j && bst <= 320 + 10 * j)
+                    waterCount[j]++;
         }
         for (u32 j = 0; j < ARRAY_COUNT(land); j++)
             EXPECT_GE(land[j], 11);
-        EXPECT_GE(waterCount, 15);
+        for (u32 j = 0; j < ARRAY_COUNT(waterCount); j++)
+            EXPECT_GE(waterCount[j], FORK_FISHING_RANDOMIZED_SLOT_COUNT);
         if (generation == GEN_9)
         {
             EXPECT_EQ(land[0], 26);
             EXPECT_EQ(land[1], 27);
-            EXPECT_EQ(waterCount, 24);
+            EXPECT_EQ(waterCount[0], 16);
+            EXPECT_EQ(waterCount[1], 17);
         }
     }
 }
@@ -276,8 +558,8 @@ TEST("Vermilion City uses coastal pools for grass, Surf and fishing")
         else
         {
             EXPECT_EQ(entry->biome, entry->area == WILD_AREA_WATER ? FORK_BIOME_COASTAL_SURF : FORK_BIOME_COASTAL_FISHING);
-            EXPECT_EQ(entry->minBst, 150);
-            EXPECT_EQ(entry->maxBst, 400);
+            EXPECT_EQ(entry->minBst, 250);
+            EXPECT_EQ(entry->maxBst, 350);
             surf += entry->area == WILD_AREA_WATER;
             fishing += entry->area == WILD_AREA_FISHING;
         }
@@ -287,51 +569,82 @@ TEST("Vermilion City uses coastal pools for grass, Surf and fishing")
     EXPECT_EQ(fishing, 1);
 }
 
+TEST("Biome encounter randomizer draws from filtered Underground Path ranks")
+{
+    ForkConfigureGameplayOptions(FALSE, FALSE, FORK_FAINT_RULE_WHITEOUT,
+        FALSE, FALSE, FALSE, FALSE, FALSE, TRUE, FALSE, GEN_9, TRUE, FALSE);
+    for (u32 t = 0; t < 2; t++)
+    {
+        u8 group = t ? MAP_GROUP(MAP_UNDERGROUND_PATH_EAST_WEST_TUNNEL) : MAP_GROUP(MAP_UNDERGROUND_PATH_NORTH_SOUTH_TUNNEL);
+        u8 map = t ? MAP_NUM(MAP_UNDERGROUND_PATH_EAST_WEST_TUNNEL) : MAP_NUM(MAP_UNDERGROUND_PATH_NORTH_SOUTH_TUNNEL);
+        enum Species candidates[ARRAY_COUNT(sForkBiomePool_UNDERGROUND_PATH)];
+        u32 count = 0;
+        for (u32 i = 0; i < ARRAY_COUNT(sForkBiomePool_UNDERGROUND_PATH); i++)
+        {
+            enum Species species = sForkBiomePool_UNDERGROUND_PATH[i];
+            u16 bst = GetSpeciesBst(species);
+            if (bst >= (t ? 280 : 240) && bst <= (t ? 380 : 340))
+                candidates[count++] = species;
+        }
+        EXPECT_EQ(count, t ? 48 : 56);
+        for (u32 seed = 1; seed <= 64; seed++)
+        {
+            rng_value_t rng = LocalRandomSeed(seed);
+            u32 roll = LocalRandom(&rng);
+            while (roll >= (65536u / count) * count)
+                roll = LocalRandom(&rng);
+            gSaveBlock3Ptr->forkEncounterRandomizerSeed = seed ^ ((u32)group << 24) ^ ((u32)map << 16) ^ (WILD_AREA_LAND << 8);
+            EXPECT_EQ(ResolveForkRandomizedEncounterSpecies(group, map, WILD_AREA_LAND, 0, SPECIES_NONE), candidates[roll % count]);
+        }
+    }
+}
+
 TEST("Every biome assignment has enough distinct candidates in every generation")
 {
-    for (u8 generation = GEN_3; generation <= GEN_9; generation++)
+    u8 generation = GEN_3;
+    for (u8 gen = GEN_3; gen <= GEN_9; gen++)
+        PARAMETRIZE { generation = gen; }
+
+    ForkConfigureGameplayOptions(FALSE, FALSE, FORK_FAINT_RULE_WHITEOUT,
+        FALSE, FALSE, FALSE, FALSE, FALSE, TRUE, FALSE, generation, TRUE, FALSE);
+    gSaveBlock3Ptr->forkEncounterRandomizerSeed = 0x4153534E;
+
+    for (u32 assignmentIndex = 0; assignmentIndex < ARRAY_COUNT(sForkEncounterAssignments); assignmentIndex++)
     {
-        ForkConfigureGameplayOptions(FALSE, FALSE, FORK_FAINT_RULE_WHITEOUT,
-            FALSE, FALSE, FALSE, FALSE, FALSE, TRUE, FALSE, generation, TRUE, FALSE);
-        gSaveBlock3Ptr->forkEncounterRandomizerSeed = 0x4153534E;
+        const struct ForkEncounterAssignment *assignment = &sForkEncounterAssignments[assignmentIndex];
+        enum Species selected[FORK_FISHING_RANDOMIZED_SLOT_COUNT];
 
-        for (u32 assignmentIndex = 0; assignmentIndex < ARRAY_COUNT(sForkEncounterAssignments); assignmentIndex++)
+        EXPECT_LE(assignment->slots, ARRAY_COUNT(selected));
+        for (u8 slot = 0; slot < assignment->slots; slot++)
         {
-            const struct ForkEncounterAssignment *assignment = &sForkEncounterAssignments[assignmentIndex];
-            enum Species selected[FORK_FISHING_RANDOMIZED_SLOT_COUNT];
+            u8 encounterSlot = slot;
 
-            EXPECT_LE(assignment->slots, ARRAY_COUNT(selected));
-            for (u8 slot = 0; slot < assignment->slots; slot++)
+            if (assignment->area == WILD_AREA_FISHING && slot >= 4)
+                encounterSlot++;
+            selected[slot] = ResolveForkRandomizedEncounterSpecies(
+                assignment->mapGroup, assignment->mapNum, assignment->area,
+                encounterSlot, SPECIES_NONE);
+            if (selected[slot] == SPECIES_WISHIWASHI_SOLO)
             {
-                u8 encounterSlot = slot;
-
-                if (assignment->area == WILD_AREA_FISHING && slot >= 4)
-                    encounterSlot++;
-                selected[slot] = ResolveForkRandomizedEncounterSpecies(
-                    assignment->mapGroup, assignment->mapNum, assignment->area,
-                    encounterSlot, SPECIES_NONE);
-                if (selected[slot] == SPECIES_WISHIWASHI_SOLO)
-                {
-                    EXPECT_LE(assignment->minBst, 398);
-                    EXPECT_GE(assignment->maxBst, 398);
-                }
-                if (selected[slot] == SPECIES_NONE)
-                {
-                    Test_MgbaPrintf("Empty biome assignment: gen=%d index=%d map=%d/%d area=%d slot=%d\n",
-                        generation, assignmentIndex, assignment->mapGroup, assignment->mapNum, assignment->area, slot);
-                    for (u8 previous = 0; previous < slot; previous++)
-                        Test_MgbaPrintf("  selected[%d]=%S (%d)\n", previous,
-                            gSpeciesInfo[selected[previous]].speciesName, selected[previous]);
-                }
-                EXPECT_NE(selected[slot], SPECIES_NONE);
+                EXPECT_LE(assignment->minBst, 398);
+                EXPECT_GE(assignment->maxBst, 398);
+            }
+            if (selected[slot] == SPECIES_NONE)
+            {
+                Test_MgbaPrintf("Empty biome assignment: gen=%d index=%d map=%d/%d area=%d slot=%d\n",
+                    generation, assignmentIndex, assignment->mapGroup, assignment->mapNum, assignment->area, slot);
                 for (u8 previous = 0; previous < slot; previous++)
-                {
-                    if (selected[slot] == selected[previous])
-                        Test_MgbaPrintf("Duplicate biome assignment: gen=%d index=%d map=%d/%d area=%d slots=%d/%d species=%d\n",
-                            generation, assignmentIndex, assignment->mapGroup, assignment->mapNum,
-                            assignment->area, previous, slot, selected[slot]);
-                    EXPECT_NE(selected[slot], selected[previous]);
-                }
+                    Test_MgbaPrintf("  selected[%d]=%S (%d)\n", previous,
+                        gSpeciesInfo[selected[previous]].speciesName, selected[previous]);
+            }
+            EXPECT_NE(selected[slot], SPECIES_NONE);
+            for (u8 previous = 0; previous < slot; previous++)
+            {
+                if (selected[slot] == selected[previous])
+                    Test_MgbaPrintf("Duplicate biome assignment: gen=%d index=%d map=%d/%d area=%d slots=%d/%d species=%d\n",
+                        generation, assignmentIndex, assignment->mapGroup, assignment->mapNum,
+                        assignment->area, previous, slot, selected[slot]);
+                EXPECT_NE(selected[slot], selected[previous]);
             }
         }
     }
@@ -533,7 +846,7 @@ TEST("Biome encounter randomizer maps every land slot onto three randomized spec
         EXPECT_EQ(species[i], species[i % 3]);
 }
 
-TEST("Biome encounter randomizer gives each fishing rod two randomized species")
+TEST("Biome encounter randomizer preserves six distinct fishing species")
 {
     enum Species species[FISH_WILD_COUNT];
     const u8 representativeSlots[] = {0, 1, 2, 3, 5, 6};
@@ -554,6 +867,42 @@ TEST("Biome encounter randomizer gives each fishing rod two randomized species")
     for (i = 0; i < ARRAY_COUNT(representativeSlots); i++)
         for (j = i + 1; j < ARRAY_COUNT(representativeSlots); j++)
             EXPECT_NE(species[representativeSlots[i]], species[representativeSlots[j]]);
+}
+
+extern u16 TestGenerateLocalFishingMon(void);
+
+TEST("Single Rod reaches all six species at local encounter levels")
+{
+    // Kanto wild tables are only compiled into FireRed and LeafGreen.
+    const u16 map = IS_FRLG ? MAP_VIRIDIAN_CITY : MAP_ROUTE104;
+    static const u8 slots[] = {0, 1, 2, 3, 5, 6};
+    enum Species expected[ARRAY_COUNT(slots)];
+    bool8 seen[ARRAY_COUNT(slots)] = {FALSE};
+    ForkConfigureGameplayOptions(FALSE, FALSE, FORK_FAINT_RULE_OFF,
+        FALSE, FALSE, FALSE, FALSE, FALSE, TRUE, FALSE, GEN_9, TRUE, FALSE);
+    gSaveBlock1Ptr->location.mapGroup = MAP_GROUP(map);
+    gSaveBlock1Ptr->location.mapNum = MAP_NUM(map);
+    gSaveBlock3Ptr->forkEncounterRandomizerSeed = 0x524F44;
+    EXPECT_NE(GetCurrentMapWildMonHeaderId(), HEADER_NONE);
+    for (u32 slot = 0; slot < ARRAY_COUNT(slots); slot++)
+        expected[slot] = ResolveForkRandomizedEncounterSpecies(MAP_GROUP(map),
+            MAP_NUM(map), WILD_AREA_FISHING, slots[slot], SPECIES_NONE);
+    for (u32 attempt = 0; attempt < 96; attempt++)
+    {
+        enum Species species = TestGenerateLocalFishingMon();
+        u32 slot;
+        for (slot = 0; slot < ARRAY_COUNT(slots); slot++)
+            if (species == expected[slot])
+                break;
+        EXPECT_LT(slot, ARRAY_COUNT(slots));
+        if (slot < ARRAY_COUNT(slots))
+            seen[slot] = TRUE;
+        u32 level = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_LEVEL);
+        EXPECT_GE(level, IS_FRLG ? 2 : 3);
+        EXPECT_LE(level, 5);
+    }
+    for (u32 slot = 0; slot < ARRAY_COUNT(slots); slot++)
+        EXPECT(seen[slot]);
 }
 
 TEST("Area encounter state is stored in the fork save block")

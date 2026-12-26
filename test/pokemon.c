@@ -529,14 +529,21 @@ TEST("Fork rules only allow catching the first legal wild encounter")
     ResetPokedex();
     ForkResetAreaEncounterState();
     ForkInvalidateOwnedFamilyCache();
-    FlagSet(FLAG_ADVENTURE_STARTED);
+    ForkConfigureGameplayOptions(TRUE, FALSE, FORK_FAINT_RULE_OFF,
+        TRUE, FALSE, FALSE, TRUE, FALSE, TRUE, FALSE, GEN_3, TRUE, FALSE);
+    FlagSet(IS_FRLG ? FLAG_SYS_POKEDEX_GET : FLAG_ADVENTURE_STARTED);
+    gMapHeader.regionMapSectionId = MAPSEC_ROUTE_101;
     gSaveBlock1Ptr->location.mapGroup = MAP_GROUP(MAP_ROUTE101);
     gSaveBlock1Ptr->location.mapNum = MAP_NUM(MAP_ROUTE101);
     gBattleTypeFlags = 0;
     FlagClear(WE_FLAG_NO_CATCHING);
 
+    // The shortcut requires an available ball selected in the battle interface.
+    EXPECT(AddBagItem(ITEM_POKE_BALL, 1));
+    gBallToDisplay = ITEM_POKE_BALL;
+
     ForkPrepareWildEncounter();
-    CreateMon(&gParties[B_TRAINER_OPPONENT_A][0], SPECIES_POOCHYENA, 3, 0, OTID_STRUCT_PLAYER_ID);
+    CreateMon(&gParties[B_TRAINER_OPPONENT_A][0], SPECIES_POOCHYENA, 3, 0x12345678, OTID_STRUCT_PLAYER_ID);
     ForkResolveWildEncounter();
     EXPECT_EQ(CanThrowBall(), TRUE);
     EXPECT_EQ(CanThrowLastUsedBall(), TRUE);
@@ -544,16 +551,17 @@ TEST("Fork rules only allow catching the first legal wild encounter")
 
     ZeroEnemyPartyMons();
     ForkPrepareWildEncounter();
-    CreateMon(&gParties[B_TRAINER_OPPONENT_A][0], SPECIES_ZIGZAGOON, 3, 0, OTID_STRUCT_PLAYER_ID);
+    CreateMon(&gParties[B_TRAINER_OPPONENT_A][0], SPECIES_ZIGZAGOON, 3, 0x12345678, OTID_STRUCT_PLAYER_ID);
     ForkResolveWildEncounter();
     EXPECT_EQ(CanThrowBall(), FALSE);
     EXPECT_EQ(CanThrowLastUsedBall(), FALSE);
 
     ForkResetAreaEncounterState();
     GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_POOCHYENA), FLAG_SET_CAUGHT);
+    ForkInvalidateOwnedFamilyCache();
     ZeroEnemyPartyMons();
     ForkPrepareWildEncounter();
-    CreateMon(&gParties[B_TRAINER_OPPONENT_A][0], SPECIES_MIGHTYENA, 3, 0, OTID_STRUCT_PLAYER_ID);
+    CreateMon(&gParties[B_TRAINER_OPPONENT_A][0], SPECIES_MIGHTYENA, 3, 0x12345678, OTID_STRUCT_PLAYER_ID);
     ForkResolveWildEncounter();
     EXPECT_EQ(CanThrowBall(), FALSE);
     EXPECT_EQ(CanThrowLastUsedBall(), FALSE);
@@ -901,6 +909,22 @@ TEST("Fork rules zero EVs on newly obtained mons when player EVs are disabled")
     SetMonData(&mon, MON_DATA_ATK_EV, &ev);
     EXPECT_EQ(CopyMonToPC(&mon), MON_GIVEN_TO_PC);
     EXPECT_EQ(GetBoxMonData(GetBoxedMonPtr(0, 0), MON_DATA_ATK_EV), 0);
+}
+
+TEST("Existing fishing rods merge into a single registered Rod on load")
+{
+    ClearBag();
+    BagPocket_SetSlotItemIdAndCount(&gBagPockets[POCKET_KEY_ITEMS], 0, ITEM_GOOD_ROD, 1);
+    BagPocket_SetSlotItemIdAndCount(&gBagPockets[POCKET_KEY_ITEMS], 1, ITEM_SUPER_ROD, 1);
+    gSaveBlock1Ptr->registeredItem = ITEM_SUPER_ROD;
+
+    ForkEnsureKeyItemsPresent();
+    EXPECT(CheckBagHasItem(ITEM_ROD, 1));
+    EXPECT(!CheckBagHasItem(ITEM_GOOD_ROD, 1));
+    EXPECT(!CheckBagHasItem(ITEM_SUPER_ROD, 1));
+    EXPECT_EQ(gSaveBlock1Ptr->registeredItem, ITEM_ROD);
+    ForkEnsureKeyItemsPresent();
+    EXPECT(!CheckBagHasItem(ITEM_ROD, 2));
 }
 
 TEST("Test mode does not start with Emerald progression key items")

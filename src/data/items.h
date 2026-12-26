@@ -12663,9 +12663,9 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_AcroBike,
     },
 
-    [ITEM_OLD_ROD] =
+    [ITEM_ROD] =
     {
-        .name = ITEM_NAME("Old Rod"),
+        .name = ITEM_NAME("Rod"),
         .price = 0,
         .description = COMPOUND_STRING(
             "Use by any body of\n"
@@ -12680,36 +12680,37 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_OldRod,
     },
 
+    // Retained item IDs for migrating older saves.
     [ITEM_GOOD_ROD] =
     {
-        .name = ITEM_NAME("Good Rod"),
+        .name = ITEM_NAME("Rod"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A decent fishing\n"
-            "rod for catching\n"
+            "Use by any body of\n"
+            "water to fish for\n"
             "wild Pokémon."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
         .fieldUseFunc = ItemUseOutOfBattle_Rod,
-        .secondaryId = GOOD_ROD,
+        .secondaryId = OLD_ROD,
         .iconPic = gItemIcon_GoodRod,
         .iconPalette = gItemIconPalette_GoodRod,
     },
 
     [ITEM_SUPER_ROD] =
     {
-        .name = ITEM_NAME("Super Rod"),
+        .name = ITEM_NAME("Rod"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "The best fishing\n"
-            "rod for catching\n"
+            "Use by any body of\n"
+            "water to fish for\n"
             "wild Pokémon."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
         .fieldUseFunc = ItemUseOutOfBattle_Rod,
-        .secondaryId = SUPER_ROD,
+        .secondaryId = OLD_ROD,
         .iconPic = gItemIcon_SuperRod,
         .iconPalette = gItemIconPalette_SuperRod,
     },

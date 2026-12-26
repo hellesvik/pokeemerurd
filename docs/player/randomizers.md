@@ -12,7 +12,7 @@ Each map and method receives its own deterministic selections for that save.
 | --- | --- |
 | Land, including grass and cave floors | Three distinct species from the map's biome and BST range. The normal twelve weighted slots repeat those three species. No additional type requirement. |
 | Surf | Three distinct species from the map's biome and BST range. The normal five weighted slots repeat those three species. |
-| Fishing | Six distinct species from the map's biome and BST range, two per rod. Each rod repeats its pair across its normal weighted slots. |
+| Fishing | Six distinct species from the map's biome and BST range. The single Rod can fish all six with equal probability. Fishing levels follow local grass encounters, or Surf levels where grass is unavailable. |
 | Rock Smash | Three distinct Rock-, Ground-, or Steel-type species from the map's biome and BST range. The normal weighted slots repeat those three species. |
 | Hatched Eggs | One first-stage species that can evolve, selected from any biome using BST 100–550. Species with no evolutions are excluded. The result is chosen when the Egg hatches. Ordinary special-species exclusions apply. |
 

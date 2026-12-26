@@ -1378,6 +1378,29 @@ u8 UpdateShadowColor(u16 color)
     return paletteNum;
 }
 
+// Smog uses horizontal fog so battles inherit the existing Misty Terrain rules.
+static u8 GetSmogDensity(void)
+{
+    switch (gMapHeader.regionMapSectionId)
+    {
+    case MAPSEC_CELADON_CITY:
+        return 4;
+    case MAPSEC_ROUTE_12:
+        return 6;
+    case MAPSEC_ROUTE_13:
+        return 9;
+    default:
+        return 0;
+    }
+}
+
+static const u16 ALIGNED(4) sSmogPalette[16] =
+{
+    [4] = RGB(13, 11, 16), RGB(19, 17, 22), RGB(21, 19, 24), RGB(22, 20, 25),
+    [8] = RGB(15, 13, 18),
+    [12] = RGB(17, 15, 20), RGB(23, 21, 26), RGB(25, 23, 28), RGB(26, 24, 29),
+};
+
 void FogHorizontal_InitVars(void)
 {
     gWeatherPtr->initStep = 0;
@@ -1415,7 +1438,11 @@ void FogHorizontal_Main(void)
         CreateFogHorizontalSprites();
         if (gWeatherPtr->currWeather == WEATHER_FOG_HORIZONTAL)
         {
-            Weather_SetTargetBlendCoeffs(12, 8, 3);
+            u8 density = GetSmogDensity();
+            if (density)
+                Weather_SetTargetBlendCoeffs(density, 16 - density, 3);
+            else
+                Weather_SetTargetBlendCoeffs(12, 8, 3);
             UpdateShadowColor(RGB_GRAY);
         }
         else
@@ -1429,6 +1456,19 @@ void FogHorizontal_Main(void)
         {
             gWeatherPtr->weatherGfxLoaded = TRUE;
             gWeatherPtr->initStep++;
+        }
+        break;
+    case 2:
+        // Connected routes can change density without restarting the weather.
+        if (gWeatherPtr->currWeather == WEATHER_FOG_HORIZONTAL)
+        {
+            u8 density = GetSmogDensity();
+            if (density)
+            {
+                if (gWeatherPtr->targetBlendEVA != density)
+                    Weather_SetTargetBlendCoeffs(density, 16 - density, 3);
+                Weather_UpdateBlend();
+            }
         }
         break;
     }
@@ -1490,6 +1530,9 @@ static void CreateFogHorizontalSprites(void)
             .size = sizeof(gWeatherFogHorizontalTiles),
             .tag = GFXTAG_FOG_H,
         };
+        bool32 smog = gWeatherPtr->currWeather == WEATHER_FOG_HORIZONTAL && GetSmogDensity();
+        if (smog)
+            LoadCustomWeatherSpritePalette(sSmogPalette);
         LoadSpriteSheet(&fogHorizontalSpriteSheet);
         for (i = 0; i < NUM_FOG_HORIZONTAL_SPRITES; i++)
         {
@@ -1497,6 +1540,8 @@ static void CreateFogHorizontalSprites(void)
             if (spriteId != MAX_SPRITES)
             {
                 sprite = &gSprites[spriteId];
+                if (smog && gWeatherPtr->weatherPicSpritePalIndex < 16)
+                    sprite->oam.paletteNum = gWeatherPtr->weatherPicSpritePalIndex;
                 sprite->tSpriteColumn = i % 5;
                 sprite->x = (i % 5) * 64 + 32;
                 sprite->y = (i / 5) * 64 + 32;

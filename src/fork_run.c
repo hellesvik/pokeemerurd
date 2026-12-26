@@ -425,6 +425,21 @@ bool32 ForkCanReviveMon(struct Pokemon *mon)
 
 void ForkEnsureKeyItemsPresent(void)
 {
+    // Collapse retired fishing rods from pre-unification saves.
+    if (CheckBagHasItem(ITEM_GOOD_ROD, 1) || CheckBagHasItem(ITEM_SUPER_ROD, 1))
+    {
+        bool8 registered = gSaveBlock1Ptr->registeredItem == ITEM_GOOD_ROD || gSaveBlock1Ptr->registeredItem == ITEM_SUPER_ROD;
+        for (u32 slot = 0; slot < BAG_KEYITEMS_COUNT; slot++)
+        {
+            enum Item item = GetBagItemId(POCKET_KEY_ITEMS, slot);
+            if (item == ITEM_GOOD_ROD || item == ITEM_SUPER_ROD)
+                BagPocket_SetSlotItemIdAndCount(&gBagPockets[POCKET_KEY_ITEMS], slot, ITEM_NONE, 0);
+        }
+        if (!CheckBagHasItem(ITEM_ROD, 1))
+            AddBagItem(ITEM_ROD, 1);
+        if (registered)
+            gSaveBlock1Ptr->registeredItem = ITEM_ROD;
+    }
     if (!CheckBagHasItem(ITEM_HEART_CHARM, 1))
         AddBagItem(ITEM_HEART_CHARM, 1);
     if (!CheckBagHasItem(ITEM_POKEMON_BOX_LINK, 1))

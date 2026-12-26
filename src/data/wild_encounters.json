@@ -13189,6 +13189,282 @@
           }
         },
         {
+          "map": "MAP_UNDERGROUND_PATH_NORTH_SOUTH_TUNNEL",
+          "base_label": "sUndergroundPathNorthSouthTunnel_FireRed",
+          "land_mons": {
+            "encounter_rate": 5,
+            "mons": [
+              {
+                "min_level": 10,
+                "max_level": 16,
+                "species": "SPECIES_RATTATA"
+              },
+              {
+                "min_level": 10,
+                "max_level": 16,
+                "species": "SPECIES_ZUBAT"
+              },
+              {
+                "min_level": 10,
+                "max_level": 16,
+                "species": "SPECIES_DIGLETT"
+              },
+              {
+                "min_level": 10,
+                "max_level": 16,
+                "species": "SPECIES_GRIMER"
+              },
+              {
+                "min_level": 10,
+                "max_level": 16,
+                "species": "SPECIES_KOFFING"
+              },
+              {
+                "min_level": 10,
+                "max_level": 16,
+                "species": "SPECIES_VOLTORB"
+              },
+              {
+                "min_level": 10,
+                "max_level": 16,
+                "species": "SPECIES_MACHOP"
+              },
+              {
+                "min_level": 10,
+                "max_level": 16,
+                "species": "SPECIES_SANDSHREW"
+              },
+              {
+                "min_level": 10,
+                "max_level": 16,
+                "species": "SPECIES_RATTATA"
+              },
+              {
+                "min_level": 10,
+                "max_level": 16,
+                "species": "SPECIES_ZUBAT"
+              },
+              {
+                "min_level": 10,
+                "max_level": 16,
+                "species": "SPECIES_DIGLETT"
+              },
+              {
+                "min_level": 10,
+                "max_level": 16,
+                "species": "SPECIES_GRIMER"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_UNDERGROUND_PATH_NORTH_SOUTH_TUNNEL",
+          "base_label": "sUndergroundPathNorthSouthTunnel_LeafGreen",
+          "land_mons": {
+            "encounter_rate": 5,
+            "mons": [
+              {
+                "min_level": 10,
+                "max_level": 16,
+                "species": "SPECIES_RATTATA"
+              },
+              {
+                "min_level": 10,
+                "max_level": 16,
+                "species": "SPECIES_ZUBAT"
+              },
+              {
+                "min_level": 10,
+                "max_level": 16,
+                "species": "SPECIES_DIGLETT"
+              },
+              {
+                "min_level": 10,
+                "max_level": 16,
+                "species": "SPECIES_GRIMER"
+              },
+              {
+                "min_level": 10,
+                "max_level": 16,
+                "species": "SPECIES_KOFFING"
+              },
+              {
+                "min_level": 10,
+                "max_level": 16,
+                "species": "SPECIES_VOLTORB"
+              },
+              {
+                "min_level": 10,
+                "max_level": 16,
+                "species": "SPECIES_MACHOP"
+              },
+              {
+                "min_level": 10,
+                "max_level": 16,
+                "species": "SPECIES_SANDSHREW"
+              },
+              {
+                "min_level": 10,
+                "max_level": 16,
+                "species": "SPECIES_RATTATA"
+              },
+              {
+                "min_level": 10,
+                "max_level": 16,
+                "species": "SPECIES_ZUBAT"
+              },
+              {
+                "min_level": 10,
+                "max_level": 16,
+                "species": "SPECIES_DIGLETT"
+              },
+              {
+                "min_level": 10,
+                "max_level": 16,
+                "species": "SPECIES_GRIMER"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_UNDERGROUND_PATH_EAST_WEST_TUNNEL",
+          "base_label": "sUndergroundPathEastWestTunnel_FireRed",
+          "land_mons": {
+            "encounter_rate": 5,
+            "mons": [
+              {
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_GASTLY"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_MAGNEMITE"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_GRIMER"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_KOFFING"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_VOLTORB"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_MACHOP"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_SANDSHREW"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_GASTLY"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_MAGNEMITE"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_GRIMER"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_UNDERGROUND_PATH_EAST_WEST_TUNNEL",
+          "base_label": "sUndergroundPathEastWestTunnel_LeafGreen",
+          "land_mons": {
+            "encounter_rate": 5,
+            "mons": [
+              {
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_GASTLY"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_MAGNEMITE"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_GRIMER"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_KOFFING"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_VOLTORB"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_MACHOP"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_SANDSHREW"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_GASTLY"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_MAGNEMITE"
+              },
+              {
+                "min_level": 15,
+                "max_level": 22,
+                "species": "SPECIES_GRIMER"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_DIGLETTS_CAVE_B1F",
           "base_label": "sDiglettsCaveB1F_FireRed",
           "land_mons": {
@@ -31715,63 +31991,63 @@
             "encounter_rate": 14,
             "mons": [
               {
-                "min_level": 22,
-                "max_level": 22,
+                "min_level": 3,
+                "max_level": 3,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 23,
-                "max_level": 23,
+                "min_level": 3,
+                "max_level": 3,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 24,
-                "max_level": 24,
+                "min_level": 3,
+                "max_level": 3,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 21,
-                "max_level": 21,
+                "min_level": 3,
+                "max_level": 3,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 25,
-                "max_level": 25,
+                "min_level": 2,
+                "max_level": 2,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 20,
-                "max_level": 20,
+                "min_level": 2,
+                "max_level": 2,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 19,
-                "max_level": 19,
+                "min_level": 3,
+                "max_level": 3,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 26,
-                "max_level": 26,
+                "min_level": 3,
+                "max_level": 3,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 18,
-                "max_level": 18,
+                "min_level": 4,
+                "max_level": 4,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 27,
-                "max_level": 27,
+                "min_level": 4,
+                "max_level": 4,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 17,
-                "max_level": 17,
+                "min_level": 5,
+                "max_level": 5,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 28,
-                "max_level": 28,
+                "min_level": 4,
+                "max_level": 4,
                 "species": "SPECIES_TANGELA"
               }
             ]
@@ -31869,63 +32145,63 @@
             "encounter_rate": 14,
             "mons": [
               {
-                "min_level": 22,
-                "max_level": 22,
+                "min_level": 3,
+                "max_level": 3,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 23,
-                "max_level": 23,
+                "min_level": 3,
+                "max_level": 3,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 24,
-                "max_level": 24,
+                "min_level": 3,
+                "max_level": 3,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 21,
-                "max_level": 21,
+                "min_level": 3,
+                "max_level": 3,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 25,
-                "max_level": 25,
+                "min_level": 2,
+                "max_level": 2,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 20,
-                "max_level": 20,
+                "min_level": 2,
+                "max_level": 2,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 19,
-                "max_level": 19,
+                "min_level": 3,
+                "max_level": 3,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 26,
-                "max_level": 26,
+                "min_level": 3,
+                "max_level": 3,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 18,
-                "max_level": 18,
+                "min_level": 4,
+                "max_level": 4,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 27,
-                "max_level": 27,
+                "min_level": 4,
+                "max_level": 4,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 17,
-                "max_level": 17,
+                "min_level": 5,
+                "max_level": 5,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 28,
-                "max_level": 28,
+                "min_level": 4,
+                "max_level": 4,
                 "species": "SPECIES_TANGELA"
               }
             ]
@@ -32023,63 +32299,63 @@
             "encounter_rate": 14,
             "mons": [
               {
-                "min_level": 22,
-                "max_level": 22,
+                "min_level": 3,
+                "max_level": 3,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 23,
-                "max_level": 23,
+                "min_level": 3,
+                "max_level": 3,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 24,
-                "max_level": 24,
+                "min_level": 3,
+                "max_level": 3,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 21,
-                "max_level": 21,
+                "min_level": 3,
+                "max_level": 3,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 25,
-                "max_level": 25,
+                "min_level": 2,
+                "max_level": 2,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 20,
-                "max_level": 20,
+                "min_level": 2,
+                "max_level": 2,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 19,
-                "max_level": 19,
+                "min_level": 3,
+                "max_level": 3,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 26,
-                "max_level": 26,
+                "min_level": 3,
+                "max_level": 3,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 18,
-                "max_level": 18,
+                "min_level": 4,
+                "max_level": 4,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 27,
-                "max_level": 27,
+                "min_level": 4,
+                "max_level": 4,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 17,
-                "max_level": 17,
+                "min_level": 5,
+                "max_level": 5,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 28,
-                "max_level": 28,
+                "min_level": 4,
+                "max_level": 4,
                 "species": "SPECIES_TANGELA"
               }
             ]
@@ -32177,63 +32453,63 @@
             "encounter_rate": 14,
             "mons": [
               {
-                "min_level": 22,
-                "max_level": 22,
+                "min_level": 3,
+                "max_level": 3,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 23,
-                "max_level": 23,
+                "min_level": 3,
+                "max_level": 3,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 24,
-                "max_level": 24,
+                "min_level": 3,
+                "max_level": 3,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 21,
-                "max_level": 21,
+                "min_level": 3,
+                "max_level": 3,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 25,
-                "max_level": 25,
+                "min_level": 2,
+                "max_level": 2,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 20,
-                "max_level": 20,
+                "min_level": 2,
+                "max_level": 2,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 19,
-                "max_level": 19,
+                "min_level": 3,
+                "max_level": 3,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 26,
-                "max_level": 26,
+                "min_level": 3,
+                "max_level": 3,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 18,
-                "max_level": 18,
+                "min_level": 4,
+                "max_level": 4,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 27,
-                "max_level": 27,
+                "min_level": 4,
+                "max_level": 4,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 17,
-                "max_level": 17,
+                "min_level": 5,
+                "max_level": 5,
                 "species": "SPECIES_TANGELA"
               },
               {
-                "min_level": 28,
-                "max_level": 28,
+                "min_level": 4,
+                "max_level": 4,
                 "species": "SPECIES_TANGELA"
               }
             ]

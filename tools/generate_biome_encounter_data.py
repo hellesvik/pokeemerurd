@@ -15,11 +15,19 @@ ENCOUNTERS = ROOT / "src/data/wild_encounters.json"
 OUTPUT = ROOT / "src/data/fork_biome_encounter_data.h"
 ASSIGNMENTS_CSV = ROOT / "docs/fork/reference/biome_encounter_assignments.csv"
 
-BIOMES = ("City", "Grassland", "Forest", "Mountain", "Cave", "Desert", "Volcanic", "Snow and Ice", "Marsh and Swamp", "Freshwater", "Ocean", "Beach and Coast", "Underwater", "Early Land", "Early Water", "Snow Land", "Snow Water", "Mountain Land", "Mountain Water", "Fairy Cave", "Rainy Land", "Rainy Water", "Bug Forest", "Woodland", "Damp Grassland", "Coastal Land", "Coastal Surf", "Coastal Fishing")
+BIOMES = ("City", "Grassland", "Forest", "Mountain", "Cave Land", "Cave Water", "Desert", "Volcanic", "Snow and Ice", "Marsh and Swamp", "Freshwater", "Ocean", "Beach and Coast", "Underwater", "Early Land", "Early Water", "Snow Land", "Snow Water", "Mountain Land", "Mountain Water", "Fairy Cave", "Rainy Land", "Rainy Water", "Thunderstorm Land", "Thunderstorm Water", "Twilight Town", "Haunted Tower", "Sun Coast Land", "Sun Coast Surf", "Sun Coast Fishing", "Smog Land", "Smog Water", "Bug Forest", "Woodland", "Damp Grassland", "Coastal Land", "Coastal Surf", "Coastal Fishing", "Underground Path", "Savanna Land", "Savanna Water", "Ocean Surf", "Ocean Fishing", "Icy Cave Land", "Icy Cave Water", "Haunted House", "Sand Beach", "Warriors Pass Land", "Warriors Pass Water", "Ancient Dragon Cavern")
 BIOME_ENUM = {biome: "FORK_BIOME_" + biome.upper().replace(" ", "_").replace("AND", "") for biome in BIOMES}
+BIOME_ENUM["Warriors Pass Land"] = "FORK_BIOME_WARRIORS_PASS_LAND"
+BIOME_ENUM["Sand Beach"] = "FORK_BIOME_SAND_BEACH"
+BIOME_ENUM["Icy Cave Land"] = "FORK_BIOME_ICY_CAVE_LAND"
+BIOME_ENUM["Savanna Land"] = "FORK_BIOME_SAVANNA_LAND"
+BIOME_ENUM["Smog Land"] = "FORK_BIOME_SMOG_LAND"
+BIOME_ENUM["Sun Coast Land"] = "FORK_BIOME_SUN_COAST_LAND"
+BIOME_ENUM["Cave Land"] = "FORK_BIOME_CAVE_LAND"
 BIOME_ENUM["Woodland"] = "FORK_BIOME_WOODLAND"
 BIOME_ENUM["Damp Grassland"] = "FORK_BIOME_DAMP_GRASSLAND"
 BIOME_ENUM["Coastal Land"] = "FORK_BIOME_COASTAL_LAND"
+BIOME_ENUM["Thunderstorm Land"] = "FORK_BIOME_THUNDERSTORM_LAND"
 BIOME_ENUM["Rainy Land"] = "FORK_BIOME_RAINY_LAND"
 BIOME_ENUM["Mountain Land"] = "FORK_BIOME_MOUNTAIN_LAND"
 BIOME_ENUM["Snow Land"] = "FORK_BIOME_SNOW_LAND"
@@ -55,13 +63,15 @@ def biome_for(name: str, method: str) -> str:
     if method in ("water_mons", "fishing_mons"):
         if any(token in upper for token in ("ROUTE105", "ROUTE106", "ROUTE107", "ROUTE108", "ROUTE109", "ROUTE124", "ROUTE125", "ROUTE126", "ROUTE127", "ROUTE128", "ROUTE129", "ROUTE130", "ROUTE131", "ROUTE132", "ROUTE133", "ROUTE134", "PACIFIDLOG", "DEWFORD", "SLATEPORT", "LILYCOVE", "MOSSDEEP", "SOOTOPOLIS", "EVER_GRANDE", "SEAFLOOR", "UNDERWATER", "ABANDONED_SHIP", "MARINE_CAVE", "NAVEL_ROCK", "BIRTH_ISLAND")):
             return "Ocean"
+        if any(token in upper for token in ("CAVE", "CAVERN", "TUNNEL", "VICTORY_ROAD", "METEOR_FALLS")):
+            return "Cave Water"
         return "Freshwater"
     if any(token in upper for token in ("DESERT", "ROUTE111", "MIRAGE_TOWER")):
         return "Desert"
     if any(token in upper for token in ("FIERY", "LAVARIDGE", "CHIMNEY", "JAGGED", "ROUTE113", "VOLCANO")):
         return "Volcanic"
     if any(token in upper for token in ("CAVE", "CAVERN", "TUNNEL", "UNDERWATER", "SEAFLOOR", "ORIGIN", "SHOAL", "VICTORY_ROAD", "GRANITE", "METEOR_FALLS", "ALTERING")):
-        return "Cave"
+        return "Cave Land"
     if any(token in upper for token in ("MT_", "SKY_PILLAR", "ROUTE112", "ROUTE114", "ROUTE115", "ROUTE128")):
         return "Mountain"
     if any(token in upper for token in ("SNOW", "GLACIER", "ICEFALL")):
@@ -133,6 +143,8 @@ def bst_range_for_encounter(name: str, method: str) -> tuple[int, int]:
 
 EARLY_RANGES = {
     "MAP_PALLET_TOWN": (150, 250),
+    "MAP_ROUTE21_NORTH": (150, 250),
+    "MAP_ROUTE21_SOUTH": (150, 250),
     "MAP_ROUTE1": (150, 250),
     "MAP_VIRIDIAN_CITY": (150, 250),
     "MAP_ROUTE2": (170, 290),
@@ -142,6 +154,20 @@ EARLY_RANGES = {
 
 
 def kanto_range(name: str) -> tuple[int, int]:
+    if name == "MAP_UNDERGROUND_PATH_NORTH_SOUTH_TUNNEL":
+        return 240, 340
+    if name.startswith("MAP_SAFARI_ZONE_"):
+        return 350, 490
+    if name.startswith("MAP_ROCK_TUNNEL_"):
+        return 270, 385
+    if name.startswith("MAP_SEAFOAM_ISLANDS_"):
+        return 390, 515
+    if name == "MAP_VERMILION_CITY":
+        return 250, 355
+    if name in ("MAP_VICTORY_ROAD_1F_FRLG", "MAP_VICTORY_ROAD_2F", "MAP_VICTORY_ROAD_3F"):
+        return 480, 560
+    if name == "MAP_UNDERGROUND_PATH_EAST_WEST_TUNNEL":
+        return 280, 380
     if name in EARLY_RANGES:
         return EARLY_RANGES[name]
 
@@ -149,10 +175,16 @@ def kanto_range(name: str) -> tuple[int, int]:
     route = name.removeprefix("MAP_ROUTE").split("_")[0]
     if route.isdigit():
         n = int(route)
+        if n == 13:
+            return 330, 440
+        if n == 14:
+            return 300, 440
+        if n == 16:
+            return 290, 420
         bands = {3:190, 4:210, 24:220, 25:230,
                  5:240, 6:250, 11:250, 9:260, 10:270, 7:280, 8:280,
-                 12:320, 13:330, 14:340, 15:350, 16:320, 17:330, 18:340,
-                 19:380, 20:390, 21:400, 23:470}
+                 12:320, 15:350, 17:330, 18:340,
+                 19:380, 20:390, 23:465}
         if n in bands:
             lo = bands[n]
             return lo, min(lo + 100, 560)
@@ -160,10 +192,10 @@ def kanto_range(name: str) -> tuple[int, int]:
         (("PEWTER",), 180),
         (("MT_MOON",), 200), (("CERULEAN_CITY",), 220),
         (("DIGLETTS", "VERMILION", "SSANNE"), 250),
-        (("ROCK_TUNNEL",), 270), (("LAVENDER", "POKEMON_TOWER"), 290),
+        (("LAVENDER", "POKEMON_TOWER"), 290),
         (("CELADON", "ROCKET_HIDEOUT"), 300),
-        (("SAFFRON", "SILPH"), 340), (("FUCHSIA", "SAFARI"), 350),
-        (("POWER_PLANT",), 370), (("SEAFOAM",), 390),
+        (("SAFFRON", "SILPH"), 340), (("FUCHSIA",), 350),
+        (("POWER_PLANT",), 370),
         (("CINNABAR", "POKEMON_MANSION"), 420),
         (("VICTORY_ROAD", "INDIGO"), 490), (("CERULEAN_CAVE",), 490),
         (("ONE_ISLAND", "TWO_ISLAND", "THREE_ISLAND", "MT_EMBER"), 440),
@@ -173,15 +205,39 @@ def kanto_range(name: str) -> tuple[int, int]:
     return 460, 560  # Postgame Sevii locations.
 
 
-def kanto_water_range(name: str) -> tuple[int, int]:
-    if name in EARLY_RANGES:
-        return EARLY_RANGES[name]
-    lo, hi = kanto_range(name)
-    # Six distinct fishing species must fit even with only Gen 3 enabled.
-    return max(150, lo - 100), max(400, hi)
-
-
 def kanto_biome(name: str, method: str) -> str:
+    if name == "MAP_ROUTE23":
+        return "Warriors Pass Water" if method in ("water_mons", "fishing_mons") else "Warriors Pass Land"
+    if name in ("MAP_VICTORY_ROAD_1F_FRLG", "MAP_VICTORY_ROAD_2F", "MAP_VICTORY_ROAD_3F"):
+        return "Ancient Dragon Cavern"
+    if name.startswith("MAP_POKEMON_MANSION_"):
+        return "Haunted House"
+    if name == "MAP_CINNABAR_ISLAND" and method == "land_mons":
+        return "Sand Beach"
+    if name.startswith("MAP_SEAFOAM_ISLANDS_"):
+        return "Icy Cave Water" if method in ("water_mons", "fishing_mons") else "Icy Cave Land"
+    if name in ("MAP_ROUTE19", "MAP_ROUTE20", "MAP_CINNABAR_ISLAND") and method in ("water_mons", "fishing_mons"):
+        return "Ocean Surf" if method == "water_mons" else "Ocean Fishing"
+    if name == "MAP_FUCHSIA_CITY" or name.startswith("MAP_SAFARI_ZONE_"):
+        return "Savanna Water" if method in ("water_mons", "fishing_mons") else "Savanna Land"
+    if name in ("MAP_ROUTE14", "MAP_ROUTE15"):
+        return "Snow Water" if method in ("water_mons", "fishing_mons") else "Snow Land"
+    if name in ("MAP_CELADON_CITY", "MAP_ROUTE12", "MAP_ROUTE13"):
+        return "Smog Water" if method in ("water_mons", "fishing_mons") else "Smog Land"
+    if name in ("MAP_ROUTE16", "MAP_ROUTE17", "MAP_ROUTE18"):
+        if method == "water_mons":
+            return "Sun Coast Surf"
+        if method == "fishing_mons":
+            return "Sun Coast Fishing"
+        return "Sun Coast Land"
+    if name == "MAP_LAVENDER_TOWN":
+        return "Twilight Town"
+    if name.startswith("MAP_POKEMON_TOWER_"):
+        return "Haunted Tower"
+    if name in ("MAP_ROUTE9", "MAP_ROUTE10"):
+        return "Thunderstorm Water" if method in ("water_mons", "fishing_mons") else "Thunderstorm Land"
+    if name in ("MAP_UNDERGROUND_PATH_NORTH_SOUTH_TUNNEL", "MAP_UNDERGROUND_PATH_EAST_WEST_TUNNEL"):
+        return "Underground Path"
     if name == "MAP_VERMILION_CITY":
         if method == "water_mons":
             return "Coastal Surf"
@@ -201,20 +257,19 @@ def kanto_biome(name: str, method: str) -> str:
         return "Bug Forest"
     if name in EARLY_RANGES:
         return "Early Water" if method in ("water_mons", "fishing_mons") else "Early Land"
+    if any(x in name for x in ("CAVE", "TUNNEL", "CHAMBER", "VICTORY_ROAD")) and "ICEFALL" not in name:
+        return "Cave Water" if method in ("water_mons", "fishing_mons") else "Cave Land"
     if method in ("water_mons", "fishing_mons"):
-        return "Freshwater" if any(x in name for x in ("CERULEAN", "SAFARI", "FUCHSIA", "ROUTE24", "ROUTE25", "ROUTE6", "FOUR_ISLAND")) else "Ocean"
-    if any(x in name for x in ("SEAFOAM", "ICEFALL")):
+        return "Freshwater" if any(x in name for x in ("CERULEAN", "ROUTE24", "ROUTE25", "ROUTE6", "FOUR_ISLAND")) else "Ocean"
+    if "ICEFALL" in name:
         return "Snow and Ice"
     if "MT_EMBER" in name:
-        return "Volcanic"
-    if "SAFARI" in name:
-        return "Marsh and Swamp"
+        # Volcanic alone has only Camerupt for Gen 3 Rock Smash at 440–540.
+        return "Cave Land" if method == "rock_smash_mons" else "Volcanic"
     if "FOREST" in name:
         return "Forest"
     if name in ("MAP_MT_MOON_1F", "MAP_MT_MOON_B1F", "MAP_MT_MOON_B2F"):
         return "Fairy Cave"
-    if any(x in name for x in ("CAVE", "TUNNEL", "CHAMBER", "VICTORY_ROAD")):
-        return "Cave"
     if any(x in name for x in ("CITY", "TOWN", "MANSION", "TOWER", "POWER_PLANT")):
         return "City"
     return "Grassland"
@@ -234,9 +289,7 @@ def main() -> None:
             if field in entry:
                 row = (entry["map"], area,
                        kanto_biome(entry["map"], field) if kanto else biome_for(entry["map"], field),
-                       *((kanto_water_range(entry["map"]) if field in ("water_mons", "fishing_mons") else kanto_range(entry["map"])) if kanto else bst_range_for_encounter(entry["map"], field)), slots)
-                if kanto and field == "rock_smash_mons":
-                    row = (*row[:3], min(row[3], 300), row[4], row[5])
+                       *(kanto_range(entry["map"]) if kanto else bst_range_for_encounter(entry["map"], field)), slots)
                 if kanto:
                     frlg_assignments.add(row)
                 if row not in assignments:

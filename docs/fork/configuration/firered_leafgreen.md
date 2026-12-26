@@ -56,7 +56,7 @@ and evolution stones plus the Linking Cord.
 
 ## Convenience features
 
-- Viridian Mart's woman provides the early Old Rod.
+- The fisherman beside Viridian City's lake automatically gives the Rod on the first arrival.
 - Running Shoes and reusable key items are available from the start.
 - The PC's **LEVEL BOXES TO CAP** command raises every stored, eligible Pokémon.
 - The Start menu's **CATCH LOG** lists pre-League Kanto areas and shows each
@@ -69,7 +69,9 @@ and evolution stones plus the Linking Cord.
   must fit in the Bag; otherwise nothing is charged or collected.
 - Portable PC is unavailable at Indigo Plateau and Victory Road.
 - Field moves require the HM and the appropriate Kanto badge. Rock Smash
-  requires its HM without a badge. Flash and Fly appear in non-Egg party menus
+  requires its HM without a badge. HM06 is in an item ball beside the first
+  ladder on Rock Tunnel B1F. It shares a pickup flag with the Ember Spa gift.
+  Flash and Fly appear in non-Egg party menus
   without teaching the move.
 - Saffron's Fighting Dojo supplies the regional evolution location.
 

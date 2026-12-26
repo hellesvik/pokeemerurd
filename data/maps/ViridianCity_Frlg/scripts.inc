@@ -3,6 +3,8 @@ ViridianCity_Frlg_MapScripts::
 	.byte 0
 
 ViridianCity_OnTransition::
+	checkitem ITEM_ROD
+	call_if_eq VAR_RESULT, TRUE, ViridianCity_EventScript_RodAlreadyOwned
 	setworldmapflag FLAG_WORLD_MAP_VIRIDIAN_CITY
 	call_if_eq VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 0, ViridianCity_EventScript_SetOldManBlockingRoad
 	call_if_eq VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 1, ViridianCity_EventScript_SetOldManStandingByRoad
@@ -357,3 +359,163 @@ ViridianCity_Text_GymSign::
 ViridianCity_Text_GymDoorsAreLocked::
 	.string "VIRIDIAN GYM's doors are locked…$"
 
+
+
+ViridianCity_EventScript_RodAlreadyOwned::
+	setvar VAR_MAP_SCENE_VIRIDIAN_FISHERMAN, 1
+	setflag FLAG_GOT_OLD_ROD
+	return
+
+ViridianCity_EventScript_FishermanTalk::
+	lock
+	faceplayer
+	checkitem ITEM_ROD
+	goto_if_eq VAR_RESULT, TRUE, ViridianCity_EventScript_FishermanAdvice
+	call ViridianCity_EventScript_FishermanGift
+	applymovement LOCALID_VIRIDIAN_FISHERMAN, Common_Movement_FaceRight
+	waitmovement 0
+	release
+	end
+
+ViridianCity_EventScript_FishermanAdvice::
+	msgbox ViridianCity_Text_FishermanAdvice
+	applymovement LOCALID_VIRIDIAN_FISHERMAN, Common_Movement_FaceRight
+	waitmovement 0
+	release
+	end
+
+ViridianCity_EventScript_FishermanGift::
+	msgbox ViridianCity_Text_FishermanIntro
+	giveitem ITEM_ROD
+	goto_if_eq VAR_RESULT, FALSE, ViridianCity_EventScript_FishermanBagFull
+	call ViridianCity_EventScript_RodAlreadyOwned
+	msgbox ViridianCity_Text_FishermanAdvice
+	closemessage
+	return
+
+ViridianCity_EventScript_FishermanBagFull::
+	msgbox ViridianCity_Text_FishermanBagFull
+	closemessage
+	return
+
+ViridianCity_Text_FishermanIntro::
+	.string "I'm the FISHING GURU!\p"
+	.string "I simply looove fishing!\n"
+	.string "I can't bear to go without.\p"
+	.string "Grand! I like your style.\n"
+	.string "I think we can be friends.\p"
+	.string "Take this and fish, young friend!$"
+
+ViridianCity_Text_FishermanAdvice::
+	.string "Fishing is a way of life!\n"
+	.string "It is like the finest poetry.\p"
+	.string "From the seas to rivers, go out\n"
+	.string "and land the big one, my friend.$"
+
+ViridianCity_Text_FishermanBagFull::
+	.string "Come see me when you have room\n"
+	.string "for your ROD!$"
+
+ViridianCity_EventScript_FishermanTrigger20::
+	lockall
+	checkitem ITEM_ROD
+	goto_if_eq VAR_RESULT, TRUE, ViridianCity_EventScript_FishermanSkip
+	playse SE_PIN
+	applymovement LOCALID_VIRIDIAN_FISHERMAN, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_VIRIDIAN_FISHERMAN, ViridianCity_Movement_FishermanApproach20
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	call ViridianCity_EventScript_FishermanGift
+	applymovement LOCALID_VIRIDIAN_FISHERMAN, ViridianCity_Movement_FishermanReturn20
+	waitmovement 0
+	releaseall
+	end
+
+ViridianCity_Movement_FishermanApproach20::
+	walk_right
+	walk_right
+	walk_right
+	face_down
+	step_end
+
+ViridianCity_Movement_FishermanReturn20::
+	walk_left
+	walk_left
+	walk_left
+	face_right
+	step_end
+
+ViridianCity_EventScript_FishermanTrigger21::
+	lockall
+	checkitem ITEM_ROD
+	goto_if_eq VAR_RESULT, TRUE, ViridianCity_EventScript_FishermanSkip
+	playse SE_PIN
+	applymovement LOCALID_VIRIDIAN_FISHERMAN, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_VIRIDIAN_FISHERMAN, ViridianCity_Movement_FishermanApproach21
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	call ViridianCity_EventScript_FishermanGift
+	applymovement LOCALID_VIRIDIAN_FISHERMAN, ViridianCity_Movement_FishermanReturn21
+	waitmovement 0
+	releaseall
+	end
+
+ViridianCity_Movement_FishermanApproach21::
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	face_down
+	step_end
+
+ViridianCity_Movement_FishermanReturn21::
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	face_right
+	step_end
+
+ViridianCity_EventScript_FishermanTrigger22::
+	lockall
+	checkitem ITEM_ROD
+	goto_if_eq VAR_RESULT, TRUE, ViridianCity_EventScript_FishermanSkip
+	playse SE_PIN
+	applymovement LOCALID_VIRIDIAN_FISHERMAN, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_VIRIDIAN_FISHERMAN, ViridianCity_Movement_FishermanApproach22
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	call ViridianCity_EventScript_FishermanGift
+	applymovement LOCALID_VIRIDIAN_FISHERMAN, ViridianCity_Movement_FishermanReturn22
+	waitmovement 0
+	releaseall
+	end
+
+ViridianCity_Movement_FishermanApproach22::
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	face_down
+	step_end
+
+ViridianCity_Movement_FishermanReturn22::
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	face_right
+	step_end
+
+ViridianCity_EventScript_FishermanSkip::
+	call ViridianCity_EventScript_RodAlreadyOwned
+	releaseall
+	end

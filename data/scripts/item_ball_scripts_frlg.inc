@@ -442,6 +442,10 @@ RockTunnel_1F_EventScript_ItemEscapeRope::
 	finditem ITEM_ESCAPE_ROPE
 	end
 
+RockTunnel_B1F_EventScript_ItemHM06::
+	finditem ITEM_HM06
+	end
+
 RockTunnel_B1F_EventScript_ItemRevive::
 	finditem ITEM_REVIVE
 	end

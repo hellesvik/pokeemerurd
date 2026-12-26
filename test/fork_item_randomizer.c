@@ -17,6 +17,7 @@ TEST("Fork item randomizer preserves protected items")
     ResetForkItemRandomizerState();
 
     EXPECT_EQ(ResolveForkRandomizedItem(ITEM_HM01, 7), ITEM_HM01);
+    EXPECT_EQ(ResolveForkRandomizedItem(ITEM_HM06, 8), ITEM_HM06);
     EXPECT_EQ(ResolveForkRandomizedItem(ITEM_DEVON_SCOPE, 9), ITEM_DEVON_SCOPE);
 }
 

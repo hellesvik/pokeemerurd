@@ -74,9 +74,7 @@ static bool8 IsEmeraldKeyItem(enum Item item)
     {
     case ITEM_MACH_BIKE:
     case ITEM_ACRO_BIKE:
-    case ITEM_OLD_ROD:
-    case ITEM_GOOD_ROD:
-    case ITEM_SUPER_ROD:
+    case ITEM_ROD:
     case ITEM_DOWSING_MACHINE:
     case ITEM_TOWN_MAP:
     case ITEM_WAILMER_PAIL:

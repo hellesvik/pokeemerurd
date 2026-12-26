@@ -54,6 +54,6 @@ grants.
 
 ## Tips for new players
 
-- Pick up the Old Rod from the woman in Viridian Mart.
+- Receive the Rod from the fisherman beside Viridian City's lake on your first arrival.
 - Use Infinite Rare Candy to bring a replacement up to the cap.
 - Check Catch Log after receiving the Pokédex from Oak.

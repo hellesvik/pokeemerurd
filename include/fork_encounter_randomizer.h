@@ -6,8 +6,7 @@
 #define FORK_LAND_RANDOMIZED_SLOT_COUNT 3
 #define FORK_WATER_RANDOMIZED_SLOT_COUNT 3
 #define FORK_ROCK_RANDOMIZED_SLOT_COUNT 3
-#define FORK_FISHING_SPECIES_PER_ROD 2
-#define FORK_FISHING_RANDOMIZED_SLOT_COUNT (FORK_FISHING_SPECIES_PER_ROD * 3)
+#define FORK_FISHING_RANDOMIZED_SLOT_COUNT 6
 
 enum Species ResolveForkRandomizedGiftSpecies(enum Species fallback, u32 salt);
 void InitForkEncounterRandomizerSeed(void);

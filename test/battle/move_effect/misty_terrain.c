@@ -1,9 +1,13 @@
 #include "global.h"
+#include "fork_run.h"
 #include "test/battle.h"
 
 SINGLE_BATTLE_TEST("Misty Terrain protects grounded battlers from non-volatile status conditions")
 {
     GIVEN {
+        // This comparison requires Claydol to keep Levitate.
+        ForkConfigureGameplayOptions(FALSE, FALSE, FORK_FAINT_RULE_OFF,
+            TRUE, FALSE, FALSE, TRUE, FALSE, FALSE, FALSE, GEN_9, TRUE, FALSE);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_CLAYDOL) { Ability(ABILITY_LEVITATE); }
     } WHEN {

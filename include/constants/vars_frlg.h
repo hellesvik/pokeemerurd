@@ -305,4 +305,6 @@
 #define NPC_TEXT_COLOR_NEUTRAL   3 // Black, for inanimate objects and messages from the game
 #define NPC_TEXT_COLOR_DEFAULT 255 // If an NPC is selected, use the color specified by GetColorFromTextColorTable, otherwise use Neutral.
 
+#define VAR_MAP_SCENE_VIRIDIAN_FISHERMAN 0x4091
+
 #endif // GUARD_CONSTANTS_VARS_FRLG_H

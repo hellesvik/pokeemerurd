@@ -25,9 +25,9 @@ sold at Celadon Department Store 2F along with evolution stones.
 Player held items consumed or removed in battle are restored afterward.
 Wild Pokémon start without held items; items stolen from trainers are not kept.
 
-## Where do I get Old Rod?
+## Where do I get the Rod?
 
-Talk to the woman in Viridian Mart.
+The fisherman beside Viridian City’s lake automatically gives you the Rod as you enter town.
 
 ## What happens if I beat bosses out of order?
 
